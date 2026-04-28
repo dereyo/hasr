@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dp-white': '#FFFFFF',
+                        'dp-blue': '#1A2F48',
+                        'dp-orange': '#FF8812',
+                        'dp-beige': '#EBEBD3'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        .ppp {
+            width: 100px !important;
+            height: 100px !important;
+            margin-top: -50px;
+        }
+        .pp {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        .mm {
+            margin-right: -120px !important;
+        }
+        @media (max-width: 768px) {
+            #navbar {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                border-bottom: 2px solid #f3f4f6;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+            }
+                    #navbar.show-menu .auth-only:not(.hidden) {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+            #navbar.show-menu { display: flex; }
+            #navbar a { width: 100%; padding: 10px; border-bottom: 1px solid #f9fafb; }
+            .mm { margin-right: 0 !important; }
+            .pp { width: 70px !important; height: 70px !important; }
+            .ppp { margin-top: 0 !important; height: 70px !important; width: 70px !important; }
+            
+            /* تصغير العناوين في الموبايل */
+            h1 { font-size: 2.25rem !important; }
+            h3 { font-size: 1.25rem !important; }
+            .kk {
+                display: none;
+            }
+        }
+        /* تحكم في انسيابية الفتح والإغلاق */
+.scan-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+    opacity: 0;
+}
+
+.scan-card.active .scan-details {
+    max-height: 500px; /* الارتفاع الأقصى عند الفتح */
+    opacity: 1;
+    margin-top: 1.5rem;
+}
+
+.scan-card.active .chevron-icon {
+    transform: rotate(90deg);
+}
+
+.option-box {
+    transition: all 0.3s ease;
+}
+
+.option-box:hover {
+    transform: translateY(-5px);
+    border-color: #FF8812;
+}
+    </style>
+</head>
+<body class="bg-dp-white font-sans overflow-x-hidden">
+<header id="header" class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 h-20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+        
+        <div id="logo" class="flex items-center">
+            <img class="h-12 w-auto object-contain pp" src="img/Untitled-111-01.png" alt="Logo" />
+        </div>
+        
+        <nav id="navbar" class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="text-dp-blue font-medium hover:text-dp-orange">Home</a>
+            <a href="steps.html" class="text-dp-blue font-medium hover:text-dp-orange">Steps</a>
+                        <a href="pro.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange">Products</a>
+            <a href="scan.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange border-b-2 border-dp-orange">Result of Scan</a>
+            <a href="about.html" class="text-dp-blue font-medium hover:text-dp-orange">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <button id="auth-btn" class="bg-dp-orange text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base whitespace-nowrap transition-all shadow-md">
+                Log In
+            </button>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-dp-blue text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section id="hero-section" class="bg-gradient-to-br from-dp-beige to-dp-white py-12 md:py-20 pt-32 md:pt-32">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-dp-blue mb-4">Your Scan Results</h1>
+            <p class="text-base md:text-xl text-gray-600 max-w-3xl mx-auto">Explore AI-powered design suggestions for your room. Click 'Open in App' to continue in the application and interact with designs.</p>
+        </div>
+        
+        <div class="bg-dp-white rounded-3xl shadow-lg p-6 md:p-8 max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-4 w-full md:w-auto">
+                    <div class="bg-dp-orange bg-opacity-10 p-3 rounded-2xl shrink-0">
+                        <i class="fa-solid fa-search text-dp-orange text-xl"></i>
+                    </div>
+                    <input type="text" placeholder="Search your scans..." class="text-dp-blue placeholder-gray-400 focus:outline-none text-base md:text-lg w-full md:w-96">
+                </div>
+                <div class="flex items-center space-x-3 w-full md:w-auto">
+                    <button class="w-full md:w-auto px-4 py-2 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300 font-medium text-sm md:text-base">
+                        <i class="fa-solid fa-filter mr-2"></i>Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="scan-results-list" class="py-16 bg-dp-white">
+    <div class="max-w-7xl mx-auto px-6 text-left">
+        <div class="grid grid-cols-1 gap-6">
+            
+<div class="scan-card bg-white rounded-[2.5rem] shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 p-6 cursor-pointer" onclick="this.classList.toggle('active')">
+    <div class="flex flex-col md:flex-row items-center gap-6">
+        <div class="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-dp-orange to-orange-600 rounded-3xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+            <i class="fa-solid fa-home text-white text-3xl"></i>
+        </div>
+        
+        <div class="flex-grow text-center md:text-left">
+            <h3 class="text-xl md:text-2xl font-bold text-dp-blue mb-2">Living Room Design - Scan #001</h3>
+            <p class="text-sm text-gray-500 mb-3">Scanned on: December 15, 2024 at 10:30 AM</p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <span class="px-3 py-1 bg-dp-beige text-dp-blue rounded-full text-xs font-bold">25.5 m²</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Complete</span>
+                <span class="text-gray-400 text-xs"><i class="fa-solid fa-wand-magic-sparkles text-dp-orange mr-1"></i>AI suggestions Ready</span>
+            </div>
+        </div>
+
+        <div class="flex-shrink-0 hidden md:block">
+            <i class="fa-solid fa-chevron-right text-gray-300 text-2xl chevron-icon transition-transform duration-300"></i>
+        </div>
+    </div>
+
+    <div class="scan-details">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-gray-50">
+            
+            <a href="result.html" class="option-box group p-6 rounded-3xl bg-gray-50 border border-transparent hover:bg-white hover:shadow-md text-center transition-all">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i class="fa-solid fa-calculator text-xl"></i>
+                </div>
+                <h4 class="font-bold text-dp-blue text-sm uppercase tracking-tight">Quantity Survey</h4>
+                <p class="text-[10px] text-gray-500 mt-1">Detailed material estimates</p>
+            </a>
+
+            <a href="bedroom-designs.html" class="option-box group p-6 rounded-3xl bg-gray-50 border border-transparent hover:bg-white hover:shadow-md text-center transition-all">
+                <div class="w-12 h-12 bg-orange-100 text-dp-orange rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-dp-orange group-hover:text-white transition-all">
+                    <i class="fa-solid fa-palette text-xl"></i>
+                </div>
+                <h4 class="font-bold text-dp-blue text-sm uppercase tracking-tight">Style Catalog</h4>
+                <p class="text-[10px] text-gray-500 mt-1">View room color palettes</p>
+            </a>
+
+            <a href="Resources Page – Final Prompt.html" class="option-box group p-6 rounded-3xl bg-gray-50 border border-transparent hover:bg-white hover:shadow-md text-center transition-all">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-600 group-hover:text-white transition-all">
+                    <i class="fa-solid fa-truck-fast text-xl"></i>
+                </div>
+                <h4 class="font-bold text-dp-blue text-sm uppercase tracking-tight">Supply Status</h4>
+                <p class="text-[10px] text-gray-500 mt-1">Track delivery progress</p>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<div class="scan-card bg-white rounded-[2.5rem] shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 p-6 cursor-pointer" onclick="this.classList.toggle('active')">
+    <div class="flex flex-col md:flex-row items-center gap-6">
+        <div class="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-blue-700 rounded-3xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+            <i class="fa-solid fa-bed text-white text-3xl"></i>
+        </div>
+        
+        <div class="flex-grow text-center md:text-left">
+            <h3 class="text-xl md:text-2xl font-bold text-dp-blue mb-2">Master Bedroom - Scan #002</h3>
+            <p class="text-sm text-gray-500 mb-3">Scanned on: December 14, 2024 at 3:45 PM</p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <span class="px-3 py-1 bg-dp-beige text-dp-blue rounded-full text-xs font-bold">18.2 m²</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold"><i class="fa-solid fa-check mr-1"></i>Complete</span>
+                <span class="text-gray-400 text-xs"><i class="fa-solid fa-wand-magic-sparkles text-dp-orange mr-1"></i>6 AI Suggestions Ready</span>
+            </div>
+        </div>
+
+        <div class="flex-shrink-0 hidden md:block">
+            <i class="fa-solid fa-chevron-right text-gray-300 text-2xl chevron-icon transition-transform duration-300"></i>
+        </div>
+    </div>
+
+    <div class="scan-details">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-gray-50">
+            
+            <a href="result.html" class="option-box group p-6 rounded-3xl bg-gray-50 border border-transparent hover:bg-white hover:shadow-md text-center transition-all">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i class="fa-solid fa-calculator text-xl"></i>
+                </div>
+                <h4 class="font-bold text-dp-blue text-sm uppercase tracking-tight">Quantity Survey</h4>
+                <p class="text-[10px] text-gray-500 mt-1">Detailed material estimates</p>
+            </a>
+
+            <a href="bedroom-designs.html" class="option-box group p-6 rounded-3xl bg-gray-50 border border-transparent hover:bg-white hover:shadow-md text-center transition-all">
+                <div class="w-12 h-12 bg-orange-100 text-dp-orange rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-dp-orange group-hover:text-white transition-all">
+                    <i class="fa-solid fa-palette text-xl"></i>
+                </div>
+                <h4 class="font-bold text-dp-blue text-sm uppercase tracking-tight">Style Catalog</h4>
+                <p class="text-[10px] text-gray-500 mt-1">View room color palettes</p>
+            </a>
+
+            <a href="Resources Page – Final Prompt.html" class="option-box group p-6 rounded-3xl bg-gray-50 border border-transparent hover:bg-white hover:shadow-md text-center transition-all">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-600 group-hover:text-white transition-all">
+                    <i class="fa-solid fa-truck-fast text-xl"></i>
+                </div>
+                <h4 class="font-bold text-dp-blue text-sm uppercase tracking-tight">Supply Status</h4>
+                <p class="text-[10px] text-gray-500 mt-1">Track delivery progress</p>
+            </a>
+
+        </div>
+    </div>
+</div>
+
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer" onclick="openScanDetails('scan2')">
+                <div class="flex flex-col md:flex-row items-center p-6 gap-6">
+                    <div class="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-bed text-white text-3xl"></i>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h3 class="text-xl md:text-2xl font-bold text-dp-blue mb-2">children Bedroom - Scan #005</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-2">Scanned on: December 14, 2024 at 3:45 PM</p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 md:gap-4">
+                            <span class="px-3 py-1 bg-dp-beige text-dp-blue rounded-full text-xs font-medium">18.2 m²</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                                <i class="fa-solid fa-check mr-1"></i>Complete
+                            </span>
+                            <span class="text-gray-500 text-xs">
+                                <i class="fa-solid fa-lightbulb text-dp-orange mr-1"></i>6 AI Suggestions
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 hidden md:block">
+                        <i class="fa-solid fa-chevron-right text-dp-orange text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer" onclick="openScanDetails('scan1')">
+                <div class="flex flex-col md:flex-row items-center p-6 gap-6">
+                    <div class="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-dp-orange to-orange-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-home text-white text-3xl"></i>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h3 class="text-xl md:text-2xl font-bold text-dp-blue mb-2">Living Room Design - Scan #007</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-2">Scanned on: December 15, 2024 at 10:30 AM</p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 md:gap-4">
+                            <span class="px-3 py-1 bg-dp-beige text-dp-blue rounded-full text-xs font-medium">25.5 m²</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                                <i class="fa-solid fa-check mr-1"></i>Complete
+                            </span>
+                            <span class="text-gray-500 text-xs">
+                                <i class="fa-solid fa-lightbulb text-dp-orange mr-1"></i>8 AI Suggestions
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 hidden md:block">
+                        <i class="fa-solid fa-chevron-right text-dp-orange text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer" onclick="openScanDetails('scan3')">
+                <div class="flex flex-col md:flex-row items-center p-6 gap-6">
+                    <div class="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-utensils text-white text-3xl"></i>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h3 class="text-xl md:text-2xl font-bold text-dp-blue mb-2">Kitchen & Dining Area - Scan #003</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-2">Scanned on: December 13, 2024 at 11:20 AM</p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 md:gap-4">
+                            <span class="px-3 py-1 bg-dp-beige text-dp-blue rounded-full text-xs font-medium">32.8 m²</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                                <i class="fa-solid fa-check mr-1"></i>Complete
+                            </span>
+                            <span class="text-gray-500 text-xs">
+                                <i class="fa-solid fa-lightbulb text-dp-orange mr-1"></i>10 AI Suggestions
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 hidden md:block">
+                        <i class="fa-solid fa-chevron-right text-dp-orange text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer id="footer" class="bg-dp-blue text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img class="h-12 w-auto object-contain ppp" src="img/Untitled-2-01.png" alt="Logo" />
+                <p class="text-blue-200 mb-6 mt-4">Complete home finishing solutions with premium quality and expert craftsmanship.</p>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Room Scanning</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AI Design</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AR Preview</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">3D Visualization</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">About Us</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Blog</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="text-blue-200"><i class="fa-solid fa-envelope mr-2 text-dp-orange"></i>info@dptech.com</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-phone mr-2 text-dp-orange"></i>+1 (555) 123-4567</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-location-dot mr-2 text-dp-orange"></i>123 Tech Street, City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-white border-opacity-10 pt-8 text-center text-xs opacity-60">
+            <p class="text-blue-200">&copy; 2024 DP TECH. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function openScanDetails(scanId) {
+        // Function remains the same as requested
+    }
+    function toggleMobileMenu() {
+        const nav = document.getElementById('navbar');
+        nav.classList.toggle('show-menu');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const authBtn = document.querySelector('.kk'); // زرار اللوجين/التحميل في الهيدر
+
+        // روابط الصفحات الخاصة
+        const privateLinks = ['link-products', 'link-resources', 'link-scan'];
+
+        if (isLoggedIn === 'true') {
+            // 1. إظهار الروابط المخفية
+            privateLinks.forEach(id => {
+                const link = document.getElementById(id);
+                if (link) link.classList.remove('hidden');
+            });
+
+            // 2. تغيير زرار اللوجين لزرار خروج
+            if (authBtn) {
+                authBtn.innerHTML = `<i class="fa-solid fa-sign-out-alt mr-2"></i> Logout`;
+                authBtn.onclick = function() {
+                    localStorage.clear(); // مسح البيانات
+                    window.location.href = "index.html"; // الرجوع للهوم
+                };
+            }
+        } else {
+            // لو مش مسجل دخول وحاول يفتح صفحة خاصة يرجعه للهوم أو اللوجين
+            const currentPage = window.location.pathname;
+            const protectedPages = ['pro.html', 'scan.html', 'Resources']; // أسماء ملفاتك المحمية
+            
+            protectedPages.forEach(page => {
+                if (currentPage.includes(page)) {
+                    window.location.href = "login.html"; 
+                }
+            });
+
+            // تأكيد إن زرار اللوجين مكتوب عليه Login
+            if (authBtn) {
+                authBtn.innerHTML = "Log In";
+                authBtn.onclick = () => window.location.href = "login.html";
+            }
+        }
+    });
+    function toggleMobileMenu() {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('show-menu');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const authBtn = document.getElementById('auth-btn');
+    const authElements = document.querySelectorAll('.auth-only');
+
+    if (isLoggedIn) {
+        // --- حالة مسجل دخول ---
+        authElements.forEach(el => el.classList.remove('hidden'));
+        
+        if (authBtn) {
+            const userName = localStorage.getItem('userName') || 'User';
+            authBtn.innerHTML = `<i class="fa-solid fa-user-circle"></i> Logout`;
+            authBtn.classList.replace('bg-dp-orange', 'bg-red-500');
+            authBtn.onclick = function() {
+                localStorage.clear();
+                window.location.href = "index.html";
+            };
+        }
+    } else {
+        // --- حالة زائر غير مسجل ---
+        authElements.forEach(el => el.classList.add('hidden'));
+
+        if (authBtn) {
+            authBtn.innerHTML = "Log In";
+            authBtn.onclick = () => window.location.href = "login.html";
+        }
+
+        // حماية الصفحات
+        const protectedPages = ['pro.html', 'scan.html', 'Resources', 'result.html'];
+        if (protectedPages.some(page => window.location.pathname.includes(page))) {
+            window.location.href = "login.html";
+        }
+    }
+});
+</script>
+
+</body>
+</html>

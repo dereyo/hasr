@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steps of Process</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+        .process-line {
+            position: relative;
+        }
+        .process-line::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #FF8812 0%, #FF8812 100%);
+            z-index: -1;
+        }
+                .pp {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        .ppp {
+            width: 100px !important;
+            height: 100px !important;
+            margin-top: -50px;
+        }
+        .mm {
+            margin-right: -150px !important;
+        }
+        @media (max-width: 768px) {
+        #navbar {
+            display: none; /* إخفاء الروابط العادية */
+            flex-direction: column;
+            position: absolute;
+            top: 80px; /* تحت الهيدر مباشرة */
+            left: 0;
+            width: 100%;
+            background: white;
+            border-bottom: 2px solid #f3f4f6;
+            padding: 20px;
+            gap: 15px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+                    .kk {
+                display: none;
+            }
+                    #navbar.show-menu .auth-only:not(.hidden) {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+        /* عندما نضيف هذا الكلاس بالجافا سكريبت تظهر القائمة كليستة */
+        #navbar.show-menu {
+            display: flex;
+        }
+
+        #navbar a {
+            width: 100%;
+            padding: 10px;
+            border-bottom: 1px solid #f9fafb;
+        }
+
+        .mm { margin-right: 0 !important; }
+    }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dp-blue': '#1A2F48',
+                        'dp-orange': '#FF8812',
+                        'dp-beige': '#EBEBD3'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white">
+<header id="header" class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 h-20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+        
+        <div id="logo" class="flex items-center">
+            <img class="h-12 w-auto object-contain pp" src="img/Untitled-111-01.png" alt="Logo" />
+        </div>
+        
+        <nav id="navbar" class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="text-dp-blue font-medium hover:text-dp-orange">Home</a>
+            <a href="steps.html" class="text-dp-blue font-medium border-b-2 border-dp-orange">Steps</a>
+            <a href="pro.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange">Products</a>
+            <a href="scan.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange">Result of Scan</a>
+            <a href="about.html" class="text-dp-blue font-medium hover:text-dp-orange ">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <button id="auth-btn" class="bg-dp-orange text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base whitespace-nowrap transition-all shadow-md">
+                Log In
+            </button>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-dp-blue text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <section id="hero-steps" class="pt-32 pb-20 bg-gradient-to-br from-white to-dp-beige/30 h-[600px] flex items-center">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl lg:text-6xl font-bold text-dp-blue mb-6 leading-tight">
+                Our <span class="text-dp-orange">Process</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                A comprehensive five-step approach to transform your space from foundation to finish. Each phase is carefully executed by our expert team to ensure premium quality and lasting results.
+            </p>
+        </div>
+    </section>
+
+    <section id="process-timeline" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="relative process-line mb-20">
+                <div class="grid md:grid-cols-5 gap-8">
+                    <div class="text-center relative z-10">
+                        <div class="bg-dp-orange rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <span class="text-white text-3xl font-bold">1</span>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg">
+                            <i class="fa-solid fa-wrench text-4xl text-dp-orange mb-4"></i>
+                            <h3 class="text-xl font-bold text-dp-blue mb-2">Plumbing</h3>
+                        </div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <div class="bg-dp-orange rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <span class="text-white text-3xl font-bold">2</span>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg">
+                            <i class="fa-solid fa-bolt text-4xl text-dp-orange mb-4"></i>
+                            <h3 class="text-xl font-bold text-dp-blue mb-2">Electricity</h3>
+                        </div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <div class="bg-dp-orange rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <span class="text-white text-3xl font-bold">3</span>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg">
+                            <i class="fa-solid fa-trowel text-4xl text-dp-orange mb-4"></i>
+                            <h3 class="text-xl font-bold text-dp-blue mb-2">Plastering</h3>
+                        </div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <div class="bg-dp-orange rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <span class="text-white text-3xl font-bold">4</span>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg">
+                            <i class="fa-solid fa-th-large text-4xl text-dp-orange mb-4"></i>
+                            <h3 class="text-xl font-bold text-dp-blue mb-2">Ceramics</h3>
+                        </div>
+                    </div>
+                    <div class="text-center relative z-10">
+                        <div class="bg-dp-orange rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <span class="text-white text-3xl font-bold">5</span>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 shadow-lg">
+                            <i class="fa-solid fa-paint-roller text-4xl text-dp-orange mb-4"></i>
+                            <h3 class="text-xl font-bold text-dp-blue mb-2">Painting</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="step-plumbing" class="py-20 bg-dp-beige/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="bg-dp-orange text-white px-4 py-2 rounded-full inline-block mb-4 font-semibold">
+                        Step 01
+                    </div>
+                    <h2 class="text-4xl font-bold text-dp-blue mb-6">Plumbing Installation</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        We begin with a comprehensive plumbing system installation. Our expert plumbers install water supply lines, drainage systems, and fixtures with precision and attention to detail.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Complete water supply network installation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Drainage and sewage system setup</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Premium fixture installation (sinks, toilets, showers)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Pressure testing and quality assurance</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Average Duration</div>
+                                <div class="text-2xl font-bold text-dp-blue">7-10 Days</div>
+                            </div>
+                            <i class="fa-solid fa-calendar text-4xl text-dp-orange"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-dp-orange/10 to-dp-beige/50 rounded-3xl p-8">
+                        <img class="w-full h-96 object-cover rounded-2xl shadow-xl" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/73177ca324-8795d2b745e66a389348.png" alt="professional plumber installing modern bathroom fixtures water pipes" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="step-electricity" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative order-2 lg:order-1">
+                    <div class="bg-gradient-to-br from-dp-orange/10 to-dp-beige/50 rounded-3xl p-8">
+                        <img class="w-full h-96 object-cover rounded-2xl shadow-xl" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/f0b92e09fd-8a3fbdedc56325186eea.png" alt="electrician installing modern electrical wiring switches outlets" />
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="bg-dp-orange text-white px-4 py-2 rounded-full inline-block mb-4 font-semibold">
+                        Step 02
+                    </div>
+                    <h2 class="text-4xl font-bold text-dp-blue mb-6">Electrical Wiring</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Our certified electricians handle all electrical installations following safety standards and building codes. We ensure your home is powered safely and efficiently.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Complete electrical wiring installation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Circuit breaker and panel setup</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Switch and outlet installation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Smart home integration options</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8 bg-dp-beige/30 rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Average Duration</div>
+                                <div class="text-2xl font-bold text-dp-blue">5-8 Days</div>
+                            </div>
+                            <i class="fa-solid fa-calendar text-4xl text-dp-orange"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="step-plastering" class="py-20 bg-dp-beige/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="bg-dp-orange text-white px-4 py-2 rounded-full inline-block mb-4 font-semibold">
+                        Step 03
+                    </div>
+                    <h2 class="text-4xl font-bold text-dp-blue mb-6">Plastering & Finishing</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Expert plastering creates the perfect foundation for your walls and ceilings. We ensure smooth, even surfaces ready for the final finishes.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Wall and ceiling preparation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Multi-coat plaster application</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Smooth finishing and sanding</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Corner and edge perfection</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Average Duration</div>
+                                <div class="text-2xl font-bold text-dp-blue">10-14 Days</div>
+                            </div>
+                            <i class="fa-solid fa-calendar text-4xl text-dp-orange"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-dp-orange/10 to-dp-beige/50 rounded-3xl p-8">
+                        <img class="w-full h-96 object-cover rounded-2xl shadow-xl" src="img/محارى.webp" alt="worker plastering wall smooth surface preparation construction" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="step-ceramics" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative order-2 lg:order-1">
+                    <div class="bg-gradient-to-br from-dp-orange/10 to-dp-beige/50 rounded-3xl p-8">
+                        <img class="w-full h-96 object-cover rounded-2xl shadow-xl" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/a96187ce98-9368e496fa384c7a3159.png" alt="ceramic tile installation modern bathroom kitchen floor" />
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="bg-dp-orange text-white px-4 py-2 rounded-full inline-block mb-4 font-semibold">
+                        Step 04
+                    </div>
+                    <h2 class="text-4xl font-bold text-dp-blue mb-6">Ceramic Installation</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Professional ceramic and tile installation transforms your spaces with beauty and durability. We work with premium materials and precise techniques.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Floor and wall tile installation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Custom pattern design and layout</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Precision cutting and fitting</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Professional grouting and sealing</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8 bg-dp-beige/30 rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Average Duration</div>
+                                <div class="text-2xl font-bold text-dp-blue">8-12 Days</div>
+                            </div>
+                            <i class="fa-solid fa-calendar text-4xl text-dp-orange"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="step-painting" class="py-20 bg-dp-beige/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="bg-dp-orange text-white px-4 py-2 rounded-full inline-block mb-4 font-semibold">
+                        Step 05
+                    </div>
+                    <h2 class="text-4xl font-bold text-dp-blue mb-6">Painting & Decoration</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        The final touch that brings your vision to life. Our skilled painters apply premium paints with attention to detail, creating a flawless finish.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Premium paint selection and consultation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Surface preparation and priming</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Multi-coat application for perfect coverage</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check-circle text-dp-orange text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700">Decorative finishes and accent walls</span>
+                        </li>
+                    </ul>
+                    <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Average Duration</div>
+                                <div class="text-2xl font-bold text-dp-blue">6-9 Days</div>
+                            </div>
+                            <i class="fa-solid fa-calendar text-4xl text-dp-orange"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-dp-orange/10 to-dp-beige/50 rounded-3xl p-8">
+                        <img class="w-full h-96 object-cover rounded-2xl shadow-xl" src="img/دهان.webp" alt="professional painter painting wall modern interior decoration" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process-benefits" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dp-blue mb-4">Why Choose Our Process</h2>
+                <p class="text-xl text-gray-600">Excellence at every step</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all">
+                    <div class="bg-dp-orange/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-medal text-3xl text-dp-orange"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dp-blue mb-4">Expert Craftsmanship</h3>
+                    <p class="text-gray-600">Our team consists of certified professionals with years of experience in their respective fields.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all">
+                    <div class="bg-dp-orange/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-shield-halved text-3xl text-dp-orange"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dp-blue mb-4">Quality Materials</h3>
+                    <p class="text-gray-600">We use only premium materials from trusted manufacturers to ensure lasting results.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all">
+                    <div class="bg-dp-orange/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-clock text-3xl text-dp-orange"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dp-blue mb-4">Timely Completion</h3>
+                    <p class="text-gray-600">We respect your time and complete projects within the agreed timeline without compromising quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<footer id="footer" class="bg-dp-blue text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img class="h-12 w-auto object-contain ppp" src="img/Untitled-2-01.png" alt="Logo" />
+                <p class="text-blue-200 mb-6 mt-4">Complete home finishing solutions with premium quality and expert craftsmanship.</p>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Room Scanning</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AI Design</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AR Preview</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">3D Visualization</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">About Us</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Blog</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="text-blue-200"><i class="fa-solid fa-envelope mr-2 text-dp-orange"></i>info@dptech.com</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-phone mr-2 text-dp-orange"></i>+1 (555) 123-4567</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-location-dot mr-2 text-dp-orange"></i>123 Tech Street, City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-white border-opacity-10 pt-8 text-center text-xs opacity-60">
+            <p class="text-blue-200">&copy; 2024 DP TECH. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>
+    function toggleMobileMenu() {
+        const nav = document.getElementById('navbar');
+        // يقوم هذا السطر بإضافة أو إزالة الكلاس الذي يظهر الليستة
+        nav.classList.toggle('show-menu');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const authBtn = document.querySelector('.kk'); // زرار اللوجين/التحميل في الهيدر
+
+        // روابط الصفحات الخاصة
+        const privateLinks = ['link-products', 'link-resources', 'link-scan'];
+
+        if (isLoggedIn === 'true') {
+            // 1. إظهار الروابط المخفية
+            privateLinks.forEach(id => {
+                const link = document.getElementById(id);
+                if (link) link.classList.remove('hidden');
+            });
+
+            // 2. تغيير زرار اللوجين لزرار خروج
+            if (authBtn) {
+                authBtn.innerHTML = `<i class="fa-solid fa-sign-out-alt mr-2"></i> Logout`;
+                authBtn.onclick = function() {
+                    localStorage.clear(); // مسح البيانات
+                    window.location.href = "index.html"; // الرجوع للهوم
+                };
+            }
+        } else {
+            // لو مش مسجل دخول وحاول يفتح صفحة خاصة يرجعه للهوم أو اللوجين
+            const currentPage = window.location.pathname;
+            const protectedPages = ['pro.html', 'scan.html', 'Resources']; // أسماء ملفاتك المحمية
+            
+            protectedPages.forEach(page => {
+                if (currentPage.includes(page)) {
+                    window.location.href = "login.html"; 
+                }
+            });
+
+            // تأكيد إن زرار اللوجين مكتوب عليه Login
+            if (authBtn) {
+                authBtn.innerHTML = "Log In";
+                authBtn.onclick = () => window.location.href = "login.html";
+            }
+        }
+    });
+    function toggleMobileMenu() {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('show-menu');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const authBtn = document.getElementById('auth-btn');
+    const authElements = document.querySelectorAll('.auth-only');
+
+    if (isLoggedIn) {
+        // --- حالة مسجل دخول ---
+        authElements.forEach(el => el.classList.remove('hidden'));
+        
+        if (authBtn) {
+            const userName = localStorage.getItem('userName') || 'User';
+            authBtn.innerHTML = `<i class="fa-solid fa-user-circle"></i> Logout`;
+            authBtn.classList.replace('bg-dp-orange', 'bg-red-500');
+            authBtn.onclick = function() {
+                localStorage.clear();
+                window.location.href = "index.html";
+            };
+        }
+    } else {
+        // --- حالة زائر غير مسجل ---
+        authElements.forEach(el => el.classList.add('hidden'));
+
+        if (authBtn) {
+            authBtn.innerHTML = "Log In";
+            authBtn.onclick = () => window.location.href = "login.html";
+        }
+
+        // حماية الصفحات
+        const protectedPages = ['pro.html', 'scan.html', 'Resources', 'result.html'];
+        if (protectedPages.some(page => window.location.pathname.includes(page))) {
+            window.location.href = "login.html";
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dp-white': '#FFFFFF',
+                        'dp-blue': '#1A2F48',
+                        'dp-orange': '#FF8812',
+                        'dp-beige': '#EBEBD3'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>::-webkit-scrollbar { display: none;}
+                .ppp {
+            width: 100px !important;
+            height: 100px !important;
+            margin-top: -50px;
+        }
+                .pp {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        .mm {
+            margin-right: -120px !important;
+        }
+        @media (max-width: 768px) {
+        #navbar {
+            display: none; /* إخفاء الروابط العادية */
+            flex-direction: column;
+            position: absolute;
+            top: 80px; /* تحت الهيدر مباشرة */
+            left: 0;
+            width: 100%;
+            background: white;
+            border-bottom: 2px solid #f3f4f6;
+            padding: 20px;
+            gap: 15px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+            .kk {
+                display: none;
+            }
+        /* عندما نضيف هذا الكلاس بالجافا سكريبت تظهر القائمة كليستة */
+        #navbar.show-menu {
+            display: flex;
+        }
+
+        #navbar a {
+            width: 100%;
+            padding: 10px;
+            border-bottom: 1px solid #f9fafb;
+        }
+                #navbar.show-menu .auth-only:not(.hidden) {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+        .mm { margin-right: 0 !important; }
+    }
+    </style>
+</head>
+<body>
+    
+            <!-- Header -->
+<header id="header" class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 h-20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+        
+        <div id="logo" class="flex items-center">
+            <img class="h-12 w-auto object-contain pp" src="img/Untitled-111-01.png" alt="Logo" />
+        </div>
+        
+        <nav id="navbar" class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="text-dp-blue font-medium hover:text-dp-orange">Home</a>
+            <a href="steps.html" class="text-dp-blue font-medium hover:text-dp-orange">Steps</a>
+                        <a href="pro.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange">Products</a>
+            <a href="scan.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange border-b-2 border-dp-orange">Result of Scan</a>
+            <a href="about.html" class="text-dp-blue font-medium hover:text-dp-orange">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <button id="auth-btn" class="bg-dp-orange text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base whitespace-nowrap transition-all shadow-md">
+                Log In
+            </button>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-dp-blue text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+<section id="hero-section" class="bg-gradient-to-br from-dp-beige to-dp-white py-12 md:py-20 pt-32 md:pt-32">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-dp-blue mb-4">Your Scan Results</h1>
+            <p class="text-base md:text-xl text-gray-600 max-w-3xl mx-auto">Explore AI-powered design suggestions for your room. Click 'Open in App' to continue in the application and interact with designs.</p>
+        </div>
+        
+        <div class="bg-dp-white rounded-3xl shadow-lg p-6 md:p-8 max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-4 w-full md:w-auto">
+                    <div class="bg-dp-orange bg-opacity-10 p-3 rounded-2xl shrink-0">
+                        <i class="fa-solid fa-search text-dp-orange text-xl"></i>
+                    </div>
+                    <input type="text" placeholder="Search your scans..." class="text-dp-blue placeholder-gray-400 focus:outline-none text-base md:text-lg w-full md:w-96">
+                </div>
+                <div class="flex items-center space-x-3 w-full md:w-auto">
+                    <button class="w-full md:w-auto px-4 py-2 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300 font-medium text-sm md:text-base">
+                        <i class="fa-solid fa-filter mr-2"></i>Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="scan-results-list" class="py-16 bg-dp-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 gap-6">
+                        <div class="bg-white rounded-3xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 cursor-pointer" onclick="openScanDetails('scan1')">
+                <div class="flex flex-col md:flex-row items-center p-6 gap-6">
+                    <div class="flex-shrink-0 w-20 h-20 md:w-24 md:h-24 bg-gradient-to-br from-dp-orange to-orange-600 rounded-2xl flex items-center justify-center">
+                        <a href="result.html">
+                        <i class="fa-solid fa-home text-white text-3xl"></i>
+                        </a>
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h3 class="text-xl md:text-2xl font-bold text-dp-blue mb-2">Living Room Design - Scan #001</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-2">Scanned on: December 15, 2024 at 10:30 AM</p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 md:gap-4">
+                            <span class="px-3 py-1 bg-dp-beige text-dp-blue rounded-full text-xs font-medium">25.5 m²</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
+                                <i class="fa-solid fa-check mr-1"></i>Complete
+                            </span>
+                            <span class="text-gray-500 text-xs">
+                                <i class="fa-solid fa-lightbulb text-dp-orange mr-1"></i>8 AI Suggestions
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 hidden md:block">
+                        <a href="result.html"><i class="fa-solid fa-chevron-right text-dp-orange text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <section id="room-requirements" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dp-blue mb-4">Room Requirements Analysis</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive analysis of your room dimensions, furniture sizing, and material recommendations.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div id="req-dimensions" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8">
+                <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl inline-block mb-6">
+                    <i class="fa-solid fa-ruler-combined text-dp-orange text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dp-blue mb-6">Room Dimensions</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                        <span class="text-gray-600">Total Area</span>
+                        <span class="font-bold text-dp-blue text-xl">25.5 m²</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                        <span class="text-gray-600">Length</span>
+                        <span class="font-bold text-dp-blue text-xl">5.8 m</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                        <span class="text-gray-600">Width</span>
+                        <span class="font-bold text-dp-blue text-xl">4.4 m</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                        <span class="text-gray-600">Ceiling Height</span>
+                        <span class="font-bold text-dp-blue text-xl">2.8 m</span>
+                    </div>
+                    <div class="flex items-center justify-between py-3">
+                        <span class="text-gray-600">Door Width</span>
+                        <span class="font-bold text-dp-blue text-xl">0.9 m</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="req-furniture" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8">
+                <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl inline-block mb-6">
+                    <i class="fa-solid fa-couch text-dp-orange text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dp-blue mb-6">Furniture Sizing</h3>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-dp-blue">Sofa</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Perfect Fit</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Recommended: 200-230cm width</p>
+                        <p class="text-sm text-gray-600">Clearance: 80-100cm front space</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-dp-blue">Coffee Table</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Optimal</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Recommended: 100-130cm diameter</p>
+                        <p class="text-sm text-gray-600">Height: 40-45cm standard</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-dp-blue">Side Tables</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Suggested</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Recommended: 50-60cm width</p>
+                        <p class="text-sm text-gray-600">Placement: Beside sofa ends</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="req-materials" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8">
+                <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl inline-block mb-6">
+                    <i class="fa-solid fa-certificate text-dp-orange text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dp-blue mb-6">Material Recommendations</h3>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center mb-3">
+                            <i class="fa-solid fa-check-circle text-green-600 text-xl mr-3"></i>
+                            <span class="font-semibold text-dp-blue">Durability</span>
+                        </div>
+                        <p class="text-sm text-gray-600">High-traffic area suitable materials: engineered hardwood, luxury vinyl, stain-resistant fabrics</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center mb-3">
+                            <i class="fa-solid fa-droplet text-blue-600 text-xl mr-3"></i>
+                            <span class="font-semibold text-dp-blue">Maintenance</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Easy-clean surfaces recommended. Washable paint finish, wipeable upholstery</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center mb-3">
+                            <i class="fa-solid fa-leaf text-green-600 text-xl mr-3"></i>
+                            <span class="font-semibold text-dp-blue">Eco-Friendly</span>
+                        </div>
+                        <p class="text-sm text-gray-600">Low-VOC paints, sustainable wood sources, natural fiber textiles available</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-12 bg-gradient-to-r from-dp-blue to-blue-900 rounded-3xl p-8 text-white">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold mb-3">Space Density Analysis</h3>
+                    <p class="text-lg text-blue-100 mb-4">Your room has optimal furniture density for comfortable living</p>
+                    <div class="flex items-center space-x-6">
+                        <div>
+                            <p class="text-sm text-blue-200 mb-1">Furniture Coverage</p>
+                            <p class="text-2xl font-bold">32%</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-blue-200 mb-1">Open Space</p>
+                            <p class="text-2xl font-bold">68%</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-blue-200 mb-1">Traffic Flow</p>
+                            <p class="text-2xl font-bold">Excellent</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block">
+                    <div class="w-48 h-48 bg-white bg-opacity-10 rounded-3xl flex items-center justify-center">
+                        <i class="fa-solid fa-chart-pie text-white text-6xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="design-suggestions" class="py-20 bg-gradient-to-br from-dp-beige to-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dp-blue mb-4">AI-Powered Design Suggestions</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Explore multiple design options tailored to your space. Each suggestion includes furniture layout, color schemes, and decor recommendations.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div id="design-card-1" class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="h-64 overflow-hidden relative">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/491ad0bc58-53467a41fc48930cd536.png" alt="modern minimalist living room with white walls, light wood flooring, beige sofa, geometric coffee table, plants, natural light, clean design" />
+                    <div class="absolute top-4 right-4 bg-dp-orange text-white px-4 py-2 rounded-full font-semibold shadow-lg">
+                        <i class="fa-solid fa-star mr-1"></i>Recommended
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-dp-blue mb-3">Modern Minimalist</h3>
+                    <p class="text-gray-600 mb-4">Clean lines, neutral palette with warm beige and white tones. Perfect for creating a spacious and calming atmosphere.</p>
+                    
+                    <div class="mb-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-palette text-dp-orange mr-2"></i>Color Scheme</span>
+                            <div class="flex space-x-1">
+                                <div class="w-6 h-6 rounded-full bg-white border-2 border-gray-300"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #EBEBD3;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #8B7355;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-couch text-dp-orange mr-2"></i>Furniture Pieces</span>
+                            <span class="font-semibold text-dp-blue">7 items</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-dollar-sign text-dp-orange mr-2"></i>Est. Budget</span>
+                            <span class="font-semibold text-dp-blue">$3,200 - $4,500</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                        </button>
+                        <button class="p-3 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="design-card-2" class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="h-64 overflow-hidden relative">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/04fb753b45-666d90be349b0f9f95cb.png" alt="scandinavian living room with gray walls, wooden accents, white furniture, cozy textiles, indoor plants, warm lighting, hygge style" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-dp-blue mb-3">Scandinavian Comfort</h3>
+                    <p class="text-gray-600 mb-4">Cozy and functional with natural materials, soft textures, and a warm gray color palette for ultimate comfort.</p>
+                    
+                    <div class="mb-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-palette text-dp-orange mr-2"></i>Color Scheme</span>
+                            <div class="flex space-x-1">
+                                <div class="w-6 h-6 rounded-full" style="background-color: #E8E8E8;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #9CA3AF;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #D4A574;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-couch text-dp-orange mr-2"></i>Furniture Pieces</span>
+                            <span class="font-semibold text-dp-blue">9 items</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-dollar-sign text-dp-orange mr-2"></i>Est. Budget</span>
+                            <span class="font-semibold text-dp-blue">$2,800 - $4,000</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                        </button>
+                        <button class="p-3 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="design-card-3" class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="h-64 overflow-hidden relative">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/2848185584-cd89962bb7de4f948bf3.png" alt="industrial loft living room with exposed brick walls, metal fixtures, leather sofa, wooden coffee table, edison bulbs, urban modern style" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-dp-blue mb-3">Industrial Loft</h3>
+                    <p class="text-gray-600 mb-4">Bold and edgy with exposed materials, metal accents, and a mix of vintage and modern elements.</p>
+                    
+                    <div class="mb-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-palette text-dp-orange mr-2"></i>Color Scheme</span>
+                            <div class="flex space-x-1">
+                                <div class="w-6 h-6 rounded-full" style="background-color: #3A3A3A;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #8B4513;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #708090;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-couch text-dp-orange mr-2"></i>Furniture Pieces</span>
+                            <span class="font-semibold text-dp-blue">8 items</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-dollar-sign text-dp-orange mr-2"></i>Est. Budget</span>
+                            <span class="font-semibold text-dp-blue">$3,500 - $5,200</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                        </button>
+                        <button class="p-3 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="design-card-4" class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="h-64 overflow-hidden relative">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/be9a199aa1-5b36a424550c4821fcce.png" alt="bohemian living room with colorful textiles, macrame wall hangings, plants, patterned rugs, eclectic furniture, vibrant warm colors" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-dp-blue mb-3">Bohemian Eclectic</h3>
+                    <p class="text-gray-600 mb-4">Vibrant and artistic with mixed patterns, rich textures, and a free-spirited approach to design.</p>
+                    
+                    <div class="mb-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-palette text-dp-orange mr-2"></i>Color Scheme</span>
+                            <div class="flex space-x-1">
+                                <div class="w-6 h-6 rounded-full" style="background-color: #D2691E;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #8B4789;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #CD853F;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-couch text-dp-orange mr-2"></i>Furniture Pieces</span>
+                            <span class="font-semibold text-dp-blue">11 items</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-dollar-sign text-dp-orange mr-2"></i>Est. Budget</span>
+                            <span class="font-semibold text-dp-blue">$2,400 - $3,800</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                        </button>
+                        <button class="p-3 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="design-card-5" class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="h-64 overflow-hidden relative">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/3518b5ae19-20ee86cf62f4f4fc1efd.png" alt="mid-century modern living room with teak furniture, geometric patterns, orange accents, vintage credenza, retro lighting, 1960s style" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-dp-blue mb-3">Mid-Century Modern</h3>
+                    <p class="text-gray-600 mb-4">Retro-inspired with clean lines, organic curves, and iconic furniture pieces from the golden age of design.</p>
+                    
+                    <div class="mb-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-palette text-dp-orange mr-2"></i>Color Scheme</span>
+                            <div class="flex space-x-1">
+                                <div class="w-6 h-6 rounded-full" style="background-color: #D2691E;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #8B7355;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #4A7C59;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-couch text-dp-orange mr-2"></i>Furniture Pieces</span>
+                            <span class="font-semibold text-dp-blue">6 items</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-dollar-sign text-dp-orange mr-2"></i>Est. Budget</span>
+                            <span class="font-semibold text-dp-blue">$4,200 - $6,000</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                        </button>
+                        <button class="p-3 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="design-card-6" class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="h-64 overflow-hidden relative">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/ad6aa911eb-241b52dac780ee5538c5.png" alt="coastal living room with white and blue colors, natural textures, wicker furniture, nautical decor, light airy atmosphere, beach house style" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-dp-blue mb-3">Coastal Breeze</h3>
+                    <p class="text-gray-600 mb-4">Light and airy with ocean-inspired colors, natural materials, and relaxed beach house vibes.</p>
+                    
+                    <div class="mb-4 space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-palette text-dp-orange mr-2"></i>Color Scheme</span>
+                            <div class="flex space-x-1">
+                                <div class="w-6 h-6 rounded-full" style="background-color: #F0F8FF;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #4682B4;"></div>
+                                <div class="w-6 h-6 rounded-full" style="background-color: #F5DEB3;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-couch text-dp-orange mr-2"></i>Furniture Pieces</span>
+                            <span class="font-semibold text-dp-blue">8 items</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600"><i class="fa-solid fa-dollar-sign text-dp-orange mr-2"></i>Est. Budget</span>
+                            <span class="font-semibold text-dp-blue">$2,900 - $4,100</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                        </button>
+                        <button class="p-3 border-2 border-dp-orange text-dp-orange rounded-full hover:bg-dp-orange hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section id="room-zones" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dp-blue mb-4">Room Zone Analysis</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Detailed breakdown of your room divided into functional zones with specific recommendations for each area.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div id="zone-wall" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8 hover:shadow-xl transition-all duration-300">
+                <div class="flex items-start mb-6">
+                    <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl mr-4">
+                        <i class="fa-solid fa-paint-roller text-dp-orange text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-dp-blue mb-2">Wall Design</h3>
+                        <p class="text-gray-600">Optimal paint colors and wall treatments for your space</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-dp-blue">Recommended Paint</span>
+                            <span class="text-sm text-gray-500">Premium Quality</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 rounded-xl" style="background-color: #EBEBD3;"></div>
+                            <div>
+                                <p class="font-medium text-dp-blue">Warm Beige #EBEBD3</p>
+                                <p class="text-sm text-gray-600">Manufacturer: ColorTech Pro</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-dp-blue">Accent Wall</span>
+                            <span class="text-sm text-gray-500">Statement Piece</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 rounded-xl" style="background-color: #1A2F48;"></div>
+                            <div>
+                                <p class="font-medium text-dp-blue">Deep Navy #1A2F48</p>
+                                <p class="text-sm text-gray-600">Manufacturer: ColorTech Pro</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <button class="w-full bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>View Full Color Options in App
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="zone-floor" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8 hover:shadow-xl transition-all duration-300">
+                <div class="flex items-start mb-6">
+                    <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl mr-4">
+                        <i class="fa-solid fa-layer-group text-dp-orange text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-dp-blue mb-2">Flooring Options</h3>
+                        <p class="text-gray-600">Durable and stylish flooring recommendations</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-semibold text-dp-blue">Engineered Hardwood</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Best Match</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Light Oak finish, scratch-resistant</p>
+                        <p class="text-sm text-gray-600">Manufacturer: FloorMaster Elite</p>
+                        <p class="text-sm font-semibold text-dp-blue mt-2">Est. $45-65 per m²</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-semibold text-dp-blue">Luxury Vinyl Plank</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Budget Friendly</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Waterproof, wood-look texture</p>
+                        <p class="text-sm text-gray-600">Manufacturer: VinylTech Solutions</p>
+                        <p class="text-sm font-semibold text-dp-blue mt-2">Est. $28-42 per m²</p>
+                    </div>
+                    <div class="pt-2">
+                        <button class="w-full bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>Explore Flooring in App
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="zone-ceiling" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8 hover:shadow-xl transition-all duration-300">
+                <div class="flex items-start mb-6">
+                    <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl mr-4">
+                        <i class="fa-solid fa-lightbulb text-dp-orange text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-dp-blue mb-2">Ceiling & Lighting</h3>
+                        <p class="text-gray-600">Lighting solutions and ceiling treatments</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-semibold text-dp-blue">Recessed LED Lights</span>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Energy Efficient</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Warm white, dimmable, 6 units</p>
+                        <p class="text-sm text-gray-600">Manufacturer: LightPro Systems</p>
+                        <p class="text-sm font-semibold text-dp-blue mt-2">Est. $320-480 total</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-semibold text-dp-blue">Modern Pendant Light</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Statement Piece</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Geometric design, brass finish</p>
+                        <p class="text-sm text-gray-600">Manufacturer: DesignLux Studio</p>
+                        <p class="text-sm font-semibold text-dp-blue mt-2">Est. $180-280</p>
+                    </div>
+                    <div class="pt-2">
+                        <button class="w-full bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>View Lighting Options in App
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="zone-furniture" class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-lg p-8 hover:shadow-xl transition-all duration-300">
+                <div class="flex items-start mb-6">
+                    <div class="bg-dp-orange bg-opacity-10 p-4 rounded-2xl mr-4">
+                        <i class="fa-solid fa-couch text-dp-orange text-3xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-dp-blue mb-2">Smart Furniture Layout</h3>
+                        <p class="text-gray-600">Optimized placement for functionality and flow</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-semibold text-dp-blue">3-Seater Sofa</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Perfect Fit</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">220cm width, fabric upholstery</p>
+                        <p class="text-sm text-gray-600">Manufacturer: ComfortLine Home</p>
+                        <p class="text-sm font-semibold text-dp-blue mt-2">Est. $1,200-1,800</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-semibold text-dp-blue">Coffee Table Set</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Complementary</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">120cm diameter, wood & glass</p>
+                        <p class="text-sm text-gray-600">Manufacturer: ModernCraft Furniture</p>
+                        <p class="text-sm font-semibold text-dp-blue mt-2">Est. $380-620</p>
+                    </div>
+                    <div class="pt-2">
+                        <button class="w-full bg-dp-orange text-white py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold">
+                            <i class="fa-solid fa-mobile-screen mr-2"></i>See All Furniture in App
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="items-list" class="py-20 bg-gradient-to-br from-white to-dp-beige">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dp-blue mb-4">Complete Items List</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Detailed catalog of all recommended furniture, paint, flooring, and accessories with manufacturer information.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-lg p-8 mb-8">
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button class="px-6 py-2.5 bg-dp-orange text-white rounded-full font-medium hover:bg-opacity-90 transition-all duration-300">
+                    <i class="fa-solid fa-layer-group mr-2"></i>All Items
+                </button>
+                <button class="px-6 py-2.5 bg-dp-beige text-dp-blue rounded-full font-medium hover:bg-dp-orange hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-couch mr-2"></i>Furniture
+                </button>
+                <button class="px-6 py-2.5 bg-dp-beige text-dp-blue rounded-full font-medium hover:bg-dp-orange hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-paint-roller mr-2"></i>Paint
+                </button>
+                <button class="px-6 py-2.5 bg-dp-beige text-dp-blue rounded-full font-medium hover:bg-dp-orange hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-layer-group mr-2"></i>Flooring
+                </button>
+                <button class="px-6 py-2.5 bg-dp-beige text-dp-blue rounded-full font-medium hover:bg-dp-orange hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-gem mr-2"></i>Accessories
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b-2 border-dp-beige">
+                            <th class="text-left py-4 px-4 text-dp-blue font-bold">Item</th>
+                            <th class="text-left py-4 px-4 text-dp-blue font-bold">Category</th>
+                            <th class="text-left py-4 px-4 text-dp-blue font-bold">Manufacturer</th>
+                            <th class="text-left py-4 px-4 text-dp-blue font-bold">Color/Finish</th>
+                            <th class="text-left py-4 px-4 text-dp-blue font-bold">Est. Price</th>
+                            <th class="text-center py-4 px-4 text-dp-blue font-bold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-100 hover:bg-dp-beige hover:bg-opacity-30 transition-all duration-300">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gray-200 rounded-xl mr-4 overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/8597e3bd3d-71d1e1d89253128efdca.png" alt="modern beige fabric sofa" />
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-dp-blue">Modern Fabric Sofa</p>
+                                        <p class="text-sm text-gray-600">3-Seater, 220cm</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Furniture</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-700">ComfortLine Home</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-lg mr-2" style="background-color: #EBEBD3;"></div>
+                                    <span class="text-gray-700">Warm Beige</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-dp-blue">$1,450</td>
+                            <td class="py-4 px-4 text-center">
+                                <button class="px-4 py-2 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 text-sm font-medium">
+                                    <i class="fa-solid fa-mobile-screen mr-1"></i>Open in App
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-dp-beige hover:bg-opacity-30 transition-all duration-300">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gray-200 rounded-xl mr-4 overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/621118765c-7959e0bc1b7a656ce4c5.png" alt="wooden coffee table with glass top" />
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-dp-blue">Glass Coffee Table</p>
+                                        <p class="text-sm text-gray-600">120cm diameter</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Furniture</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-700">ModernCraft Furniture</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-lg mr-2" style="background-color: #8B7355;"></div>
+                                    <span class="text-gray-700">Walnut Wood</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-dp-blue">$520</td>
+                            <td class="py-4 px-4 text-center">
+                                <button class="px-4 py-2 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 text-sm font-medium">
+                                    <i class="fa-solid fa-mobile-screen mr-1"></i>Open in App
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-dp-beige hover:bg-opacity-30 transition-all duration-300">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gray-200 rounded-xl mr-4 flex items-center justify-center">
+                                        <i class="fa-solid fa-paint-roller text-dp-orange text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-dp-blue">Premium Wall Paint</p>
+                                        <p class="text-sm text-gray-600">5L coverage</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Paint</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-700">ColorTech Pro</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-lg mr-2" style="background-color: #EBEBD3;"></div>
+                                    <span class="text-gray-700">Warm Beige</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-dp-blue">$85</td>
+                            <td class="py-4 px-4 text-center">
+                                <button class="px-4 py-2 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 text-sm font-medium">
+                                    <i class="fa-solid fa-mobile-screen mr-1"></i>Open in App
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-dp-beige hover:bg-opacity-30 transition-all duration-300">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gray-200 rounded-xl mr-4 overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/f9c1da0153-5ebeb0a657ef631988e3.png" alt="modern pendant light brass geometric" />
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-dp-blue">Geometric Pendant</p>
+                                        <p class="text-sm text-gray-600">LED compatible</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">Lighting</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-700">DesignLux Studio</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-lg mr-2" style="background-color: #B8860B;"></div>
+                                    <span class="text-gray-700">Brass Finish</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-dp-blue">$230</td>
+                            <td class="py-4 px-4 text-center">
+                                <button class="px-4 py-2 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 text-sm font-medium">
+                                    <i class="fa-solid fa-mobile-screen mr-1"></i>Open in App
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-dp-beige hover:bg-opacity-30 transition-all duration-300">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gray-200 rounded-xl mr-4 overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/426974d2dc-bde80028c0f91ec9cef3.png" alt="decorative throw pillows beige orange patterns" />
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-dp-blue">Decorative Pillows Set</p>
+                                        <p class="text-sm text-gray-600">4 pieces, mixed patterns</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Accessories</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-700">HomeDecor Plus</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-lg mr-2" style="background: linear-gradient(45deg, #EBEBD3 50%, #FF8812 50%);"></div>
+                                    <span class="text-gray-700">Mixed</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-dp-blue">$120</td>
+                            <td class="py-4 px-4 text-center">
+                                <button class="px-4 py-2 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 text-sm font-medium">
+                                    <i class="fa-solid fa-mobile-screen mr-1"></i>Open in App
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-dp-beige hover:bg-opacity-30 transition-all duration-300">
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-gray-200 rounded-xl mr-4 overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/f2f5693a78-cc3b130c9b3bc9c6e8e8.png" alt="indoor potted plants green monstera" />
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-dp-blue">Indoor Plant Set</p>
+                                        <p class="text-sm text-gray-600">3 plants with pots</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Accessories</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-700">GreenLife Botanicals</td>
+                            <td class="py-4 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 rounded-lg mr-2" style="background-color: #228B22;"></div>
+                                    <span class="text-gray-700">Natural Green</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-4 font-semibold text-dp-blue">$95</td>
+                            <td class="py-4 px-4 text-center">
+                                <button class="px-4 py-2 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 text-sm font-medium">
+                                    <i class="fa-solid fa-mobile-screen mr-1"></i>Open in App
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button class="px-8 py-4 bg-dp-blue text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold text-lg">
+                <i class="fa-solid fa-mobile-screen mr-2"></i>View Complete Catalog in App
+            </button>
+        </div>
+    </div>
+</section>
+<section id="final-summary" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dp-blue mb-4">Final Room Summary</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Complete overview of your selected design with all items, colors, and manufacturers</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-dp-beige to-white rounded-3xl shadow-xl p-10 mb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+                <div>
+                    <h3 class="text-2xl font-bold text-dp-blue mb-6">Design Summary</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                            <span class="text-gray-600 font-medium">Design Style</span>
+                            <span class="font-bold text-dp-blue">Modern Minimalist</span>
+                        </div>
+                        <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                            <span class="text-gray-600 font-medium">Total Items</span>
+                            <span class="font-bold text-dp-blue">18 pieces</span>
+                        </div>
+                        <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                            <span class="text-gray-600 font-medium">Furniture Pieces</span>
+                            <span class="font-bold text-dp-blue">7 items</span>
+                        </div>
+                        <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                            <span class="text-gray-600 font-medium">Paint Colors</span>
+                            <span class="font-bold text-dp-blue">2 colors</span>
+                        </div>
+                        <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                            <span class="text-gray-600 font-medium">Accessories</span>
+                            <span class="font-bold text-dp-blue">9 items</span>
+                        </div>
+                        <div class="flex items-center justify-between py-3">
+                            <span class="text-gray-600 font-medium">Est. Total Budget</span>
+                            <span class="font-bold text-dp-orange text-xl">$3,200 - $4,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold text-dp-blue mb-6">Manufacturers Used</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-dp-orange bg-opacity-10 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-couch text-dp-orange text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-dp-blue">ComfortLine Home</p>
+                                    <p class="text-sm text-gray-600">3 furniture items</p>
+                                </div>
+                            </div>
+                            <button class="text-dp-orange hover:text-dp-blue transition-colors">
+                                <i class="fa-solid fa-arrow-right text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-dp-orange bg-opacity-10 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-paint-roller text-dp-orange text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-dp-blue">ColorTech Pro</p>
+                                    <p class="text-sm text-gray-600">2 paint colors</p>
+                                </div>
+                            </div>
+                            <button class="text-dp-orange hover:text-dp-blue transition-colors">
+                                <i class="fa-solid fa-arrow-right text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-dp-orange bg-opacity-10 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-lightbulb text-dp-orange text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-dp-blue">DesignLux Studio</p>
+                                    <p class="text-sm text-gray-600">4 lighting fixtures</p>
+                                </div>
+                            </div>
+                            <button class="text-dp-orange hover:text-dp-blue transition-colors">
+                                <i class="fa-solid fa-arrow-right text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-dp-orange bg-opacity-10 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-layer-group text-dp-orange text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-dp-blue">FloorMaster Elite</p>
+                                    <p class="text-sm text-gray-600">Flooring solution</p>
+                                </div>
+                            </div>
+                            <button class="text-dp-orange hover:text-dp-blue transition-colors">
+                                <i class="fa-solid fa-arrow-right text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-dp-orange bg-opacity-10 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fa-solid fa-gem text-dp-orange text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-dp-blue">HomeDecor Plus</p>
+                                    <p class="text-sm text-gray-600">8 accessories</p>
+                                </div>
+                            </div>
+                            <button class="text-dp-orange hover:text-dp-blue transition-colors">
+                                <i class="fa-solid fa-arrow-right text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button class="px-8 py-4 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold text-lg shadow-lg">
+                    <i class="fa-solid fa-mobile-screen mr-2"></i>Continue in App
+                </button>
+                <button class="px-8 py-4 bg-white text-dp-blue border-2 border-dp-blue rounded-full hover:bg-dp-blue hover:text-white transition-all duration-300 font-semibold text-lg">
+                    <i class="fa-solid fa-download mr-2"></i>Download PDF
+                </button>
+                <button class="px-8 py-4 bg-white text-dp-blue border-2 border-dp-blue rounded-full hover:bg-dp-blue hover:text-white transition-all duration-300 font-semibold text-lg">
+                    <i class="fa-solid fa-share-nodes mr-2"></i>Share with Designer
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-dp-blue to-blue-900 rounded-3xl p-10 text-white text-center">
+            <i class="fa-solid fa-circle-check text-6xl mb-6 text-green-400"></i>
+            <h3 class="text-3xl font-bold mb-4">Your Design is Ready!</h3>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Open the DP TECH app to interact with your design, visualize it in AR, and start making your dream room a reality.</p>
+            <button class="px-10 py-5 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-bold text-xl shadow-2xl">
+                <i class="fa-solid fa-mobile-screen-button mr-3"></i>Launch DP TECH App
+            </button>
+        </div>
+    </div>
+</section>
+<section id="interactive-features" class="py-20 bg-gradient-to-br from-dp-beige to-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-dp-blue mb-4">Interactive Design Tools</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Engage with your design using powerful interactive features available in the DP TECH app.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div id="feature-like" class="bg-white rounded-3xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="bg-gradient-to-br from-pink-500 to-red-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-heart text-white text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-dp-blue mb-3">I Like This Design</h3>
+                <p class="text-gray-600 mb-6">Save and bookmark your favorite designs for future reference</p>
+                <button class="px-6 py-3 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold w-full">
+                    <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                </button>
+            </div>
+
+            <div id="feature-try" class="bg-white rounded-3xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="bg-gradient-to-br from-blue-500 to-purple-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-rotate text-white text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-dp-blue mb-3">Try Another Design</h3>
+                <p class="text-gray-600 mb-6">Generate alternative AI-powered design suggestions instantly</p>
+                <button class="px-6 py-3 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold w-full">
+                    <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                </button>
+            </div>
+
+            <div id="feature-share" class="bg-white rounded-3xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="bg-gradient-to-br from-green-500 to-teal-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-share-nodes text-white text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-dp-blue mb-3">Share Design</h3>
+                <p class="text-gray-600 mb-6">Share your design with designers, contractors, or friends</p>
+                <button class="px-6 py-3 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold w-full">
+                    <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                </button>
+            </div>
+
+            <div id="feature-ar" class="bg-white rounded-3xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="bg-gradient-to-br from-orange-500 to-yellow-500 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-cube text-white text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-dp-blue mb-3">AR Preview</h3>
+                <p class="text-gray-600 mb-6">See the design in your real room using augmented reality</p>
+                <button class="px-6 py-3 bg-dp-orange text-white rounded-full hover:bg-opacity-90 transition-all duration-300 font-semibold w-full">
+                    <i class="fa-solid fa-mobile-screen mr-2"></i>Open in App
+                </button>
+            </div>
+
+        </div>
+
+        <div class="mt-16 bg-white rounded-3xl shadow-lg p-10">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold text-dp-blue mb-4">AI Feedback & Smart Recommendations</h3>
+                <p class="text-lg text-gray-600">Our AI learns from your choices to provide increasingly personalized suggestions</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-dp-orange to-orange-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Learning System</h4>
+                    <p class="text-gray-600">AI analyzes your preferences and refines future recommendations</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-dp-blue to-blue-700 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Smart Reports</h4>
+                    <p class="text-gray-600">Get top 3 design options based on your taste and room size</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-gradient-to-br from-purple-500 to-pink-500 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Personalization</h4>
+                    <p class="text-gray-600">Each interaction makes suggestions more tailored to you</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- footer -->
+<footer id="footer" class="bg-dp-blue text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img class="h-12 w-auto object-contain ppp" src="img/Untitled-2-01.png" alt="Logo" />
+                <p class="text-blue-200 mb-6 mt-4">Complete home finishing solutions with premium quality and expert craftsmanship.</p>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Room Scanning</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AI Design</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AR Preview</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">3D Visualization</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">About Us</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Blog</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="text-blue-200"><i class="fa-solid fa-envelope mr-2 text-dp-orange"></i>info@dptech.com</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-phone mr-2 text-dp-orange"></i>+1 (555) 123-4567</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-location-dot mr-2 text-dp-orange"></i>123 Tech Street, City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-white border-opacity-10 pt-8 text-center text-xs opacity-60">
+            <p class="text-blue-200">&copy; 2024 DP TECH. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function openScanDetails(scanId) {
+        window.scrollTo({
+            top: document.getElementById('design-suggestions').offsetTop - 100,
+            behavior: 'smooth'
+        });
+    }
+    
+    function toggleMobileMenu() {
+        const nav = document.getElementById('navbar');
+        // يقوم هذا السطر بإضافة أو إزالة الكلاس الذي يظهر الليستة
+        nav.classList.toggle('show-menu');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const authBtn = document.querySelector('.kk'); // زرار اللوجين/التحميل في الهيدر
+
+        // روابط الصفحات الخاصة
+        const privateLinks = ['link-products', 'link-resources', 'link-scan'];
+
+        if (isLoggedIn === 'true') {
+            // 1. إظهار الروابط المخفية
+            privateLinks.forEach(id => {
+                const link = document.getElementById(id);
+                if (link) link.classList.remove('hidden');
+            });
+
+            // 2. تغيير زرار اللوجين لزرار خروج
+            if (authBtn) {
+                authBtn.innerHTML = `<i class="fa-solid fa-sign-out-alt mr-2"></i> Logout`;
+                authBtn.onclick = function() {
+                    localStorage.clear(); // مسح البيانات
+                    window.location.href = "index.html"; // الرجوع للهوم
+                };
+            }
+        } else {
+            // لو مش مسجل دخول وحاول يفتح صفحة خاصة يرجعه للهوم أو اللوجين
+            const currentPage = window.location.pathname;
+            const protectedPages = ['pro.html', 'scan.html', 'Resources']; // أسماء ملفاتك المحمية
+            
+            protectedPages.forEach(page => {
+                if (currentPage.includes(page)) {
+                    window.location.href = "login.html"; 
+                }
+            });
+
+            // تأكيد إن زرار اللوجين مكتوب عليه Login
+            if (authBtn) {
+                authBtn.innerHTML = "Log In";
+                authBtn.onclick = () => window.location.href = "login.html";
+            }
+        }
+    });
+    function toggleMobileMenu() {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('show-menu');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const authBtn = document.getElementById('auth-btn');
+    const authElements = document.querySelectorAll('.auth-only');
+
+    if (isLoggedIn) {
+        // --- حالة مسجل دخول ---
+        authElements.forEach(el => el.classList.remove('hidden'));
+        
+        if (authBtn) {
+            const userName = localStorage.getItem('userName') || 'User';
+            authBtn.innerHTML = `<i class="fa-solid fa-user-circle"></i> Logout`;
+            authBtn.classList.replace('bg-dp-orange', 'bg-red-500');
+            authBtn.onclick = function() {
+                localStorage.clear();
+                window.location.href = "index.html";
+            };
+        }
+    } else {
+        // --- حالة زائر غير مسجل ---
+        authElements.forEach(el => el.classList.add('hidden'));
+
+        if (authBtn) {
+            authBtn.innerHTML = "Log In";
+            authBtn.onclick = () => window.location.href = "login.html";
+        }
+
+        // حماية الصفحات
+        const protectedPages = ['pro.html', 'scan.html', 'Resources', 'result.html'];
+        if (protectedPages.some(page => window.location.pathname.includes(page))) {
+            window.location.href = "login.html";
+        }
+    }
+});
+</script>
+</body>
+</html>

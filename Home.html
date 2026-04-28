@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+                body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1A2F48 0%, #2A4F78 100%); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in { animation: slideIn 1s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        .pulse-subtle { animation: pulseSubtle 2s ease-in-out infinite; }
+        @keyframes pulseSubtle { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        ::-webkit-scrollbar { display: none; }
+        * { scroll-behavior: smooth; }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+                        .ppp {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        .mm {
+            margin-right: -150px !important;
+        }
+        /* تحسين اللوجو */
+    .pp {
+        width: 80px !important; /* أصغر قليلاً للموبايل */
+        height: auto !important;
+    }
+        @media (max-width: 768px) {
+        #hero {
+        padding-top: 6rem; /* لترك مساحة للهيدر */
+        height: auto;
+    }
+        #navbar.show-menu .auth-only:not(.hidden) {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+                .kk {
+                display: none;
+            }
+            #navbar {
+        display: none; /* مخفي افتراضياً */
+        flex-direction: column;
+        position: absolute;
+        top: 80px; 
+        left: 0;
+        width: 100%;
+        background: white;
+        border-bottom: 2px solid #f3f4f6;
+        padding: 20px;
+        gap: 15px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        z-index: 999; /* لضمان الظهور فوق محتوى الهيرو */
+    }
+
+    #navbar.show-menu {
+        display: flex; /* يظهر عند الضغط على الزر */
+    }
+    #hero .grid {
+        display: flex;
+        flex-direction: column; /* ترتيب العناصر تحت بعض */
+    }
+    #hero-image {
+        order: -1; /* يجعل الصورة تظهر قبل النص في الموبايل */
+        margin-bottom: 2rem;
+    }
+    #hero-image img {
+        height: 280px !important;
+        border-radius: 1.5rem;
+    }
+    .pp {
+        width: 70px !important; /* تصغير اللوجو في الموبايل */
+    }
+        .bb {
+            margin-top: 90px !important;
+        }
+        .ppp {
+            margin-top: 0 !important;
+            height: 60px !important;
+        }
+        h1 {
+            font-size: 2.5rem !important; /* تصغير العناوين الكبيرة */
+        }
+        #hero-image .bg-dp-beige\/50 {
+            padding: 1rem !important; /* تقليل الحواف الخارجية */
+            border-radius: 1.5rem !important;
+        }
+        
+        #hero-image img {
+            height: 250px !important; /* تقليل الارتفاع في الموبايل */
+            object-fit: cover;
+        }
+
+
+        /* عندما نضيف هذا الكلاس بالجافا سكريبت تظهر القائمة كليستة */
+        #navbar.show-menu {
+            display: flex;
+        }
+
+        #navbar a {
+            width: 100%;
+            padding: 10px;
+            border-bottom: 1px solid #f9fafb;
+        }
+
+        .mm { margin-right: 0 !important; }
+        /* إخفاء النافبار الافتراضي في الموبايل */
+    #navbar {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 80px; /* نفس طول الهيدر */
+        left: 0;
+        width: 100%;
+        background: white;
+        border-bottom: 1px solid #f3f4f6;
+        padding: 20px;
+        gap: 15px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        transform: translateY(-10px);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    /* الكلاس اللي هيتضاف بالجافا سكريبت */
+    #navbar.show-menu {
+        display: flex !important; /* !important لضمان إلغاء hidden */
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    #navbar a {
+        width: 100%;
+        padding: 12px;
+        border-bottom: 1px solid #f9fafb;
+        text-align: center;
+        margin: 0 !important; /* إلغاء الـ space-x-8 */
+    }
+    }
+    
+
+    @media (min-width: 769px) {
+        .pp { width: 100px !important; }
+        .mm { margin-right: -150px !important; }
+    }
+    .swiper-pagination-bullet-active {
+        background: #f97316 !important;
+        width: 25px !important;
+        border-radius: 10px !important;
+    }
+    .offersSwiper { padding-bottom: 50px !important; }
+    @keyframes bounce-slow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    .animate-bounce-slow {
+        animation: bounce-slow 2s infinite ease-in-out;
+    }
+    @keyframes bounce-slow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+    .animate-bounce-slow {
+        animation: bounce-slow 4s infinite ease-in-out;
+    }
+    .productsSwiper {
+        padding-bottom: 60px !important;
+    }
+    /* .swiper-slide {
+        opacity: 0.4;
+        transition: opacity 0.5s;
+    }
+    .swiper-slide-active {
+        opacity: 1;
+    } */
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dp-blue': '#1A2F48',
+                        'dp-orange': '#FF8812',
+                        'dp-beige': '#EBEBD3'
+                    }
+                }
+            }
+        }
+        tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'dp-bluee': '#1e3a8a',
+                    'dp-blue':  '#1A2F48',
+                    'dp-orange': '#f97316',
+                                            'dp-beige': '#EBEBD3'
+                }
+            }
+        }
+    }
+    
+    </script>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body class="bg-white">
+    
+    <!-- Header -->
+<header id="header" class="fixed top-0 left-0 w-full z-[100] bg-white/90 backdrop-blur-lg border-b border-gray-100 h-20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between relative">
+        
+        <div id="logo" class="flex items-center shrink-0">
+            <img class="h-10 md:h-12 w-auto object-contain pp" src="img/Untitled-111-01.png" alt="Logo" />
+        </div>
+        
+<nav id="navbar" class="hidden md:flex items-center justify-center space-x-8 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0">
+    <a href="Home.html" class="text-dp-blue font-semibold hover:text-dp-orange transition-colors">Home</a>
+    <a href="steps.html" class="text-dp-blue font-semibold hover:text-dp-orange transition-colors">Steps</a>
+    <a href="pro.html" class="text-dp-blue font-semibold hover:text-dp-orange transition-colors">Products</a>
+    <a href="scan.html" class="text-dp-blue font-semibold hover:text-dp-orange transition-colors">Scan Result</a>
+    <a href="about.html" class="text-dp-blue font-semibold hover:text-dp-orange transition-colors">About</a>
+</nav>
+
+        <div class="flex items-center gap-2 md:gap-4">
+            <button id="auth-btn" class="bg-dp-orange text-white px-5 md:px-7 py-2.5 rounded-full font-bold text-sm md:text-base whitespace-nowrap transition-all shadow-lg shadow-orange-500/20 hover:bg-orange-600 active:scale-95">
+                Log In
+            </button>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-dp-blue text-2xl hover:bg-gray-100 rounded-xl transition-colors">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- صفحة من غير تسجيل دخول -->
+
+<!-- صفحة بتسجيل دخول -->
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 bg-gradient-to-br from-white to-dp-beige/30 h-[800px] flex items-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div id="hero-content">
+                    <h1 class="text-5xl lg:text-6xl font-bold text-dp-blue mb-6 leading-tight">
+                        Complete Home <span class="text-dp-orange">Finishing</span> Solutions
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        From plumbing to painting, we provide comprehensive apartment and house finishing services with premium quality materials and expert craftsmanship.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-dp-orange text-white px-8 py-4 rounded-full font-semibold hover:bg-orange-600 transition-all transform hover:scale-105">
+                            See Our Work
+                        </button>
+                        <button class="border-2 border-dp-blue text-dp-blue px-8 py-4 rounded-full font-semibold hover:bg-dp-blue hover:text-white transition-all">
+                            Get Free Quote
+                        </button>
+                    </div>
+                </div>
+                        <div class="relative floating">
+                <div class="bg-white rounded-3xl shadow-2xl p-8">
+                    <div class="bg-gradient-to-br from-dp-beige to-gray-100 rounded-2xl h-80 flex items-center justify-center mb-6 overflow-hidden">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/fca16074ad-063b4b8af4473177d361.png" alt="modern living room interior with smart finishing, contemporary furniture, natural lighting, professional photography" />
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-dp-blue">Your Dream Space</h3>
+                            <p class="text-gray-600 text-sm">Visualize before you build</p>
+                        </div>
+                        <div class="bg-dp-orange/10 p-3 rounded-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles text-dp-orange text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex -space-x-2">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" class="w-8 h-8 rounded-full border-2 border-white" alt="Engineer">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" class="w-8 h-8 rounded-full border-2 border-white" alt="Engineer">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-8.jpg" class="w-8 h-8 rounded-full border-2 border-white" alt="Engineer">
+                        </div>
+                        <span class="text-sm text-gray-600 font-medium">+150 Engineers Ready</span>
+                    </div>
+                </div>
+                
+                <div class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 w-48 pulse-subtle">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <i class="fa-solid fa-check-circle text-green-500"></i>
+                        <span class="text-sm font-semibold text-dp-blue">AI Verified</span>
+                    </div>
+                    <div class="text-xs text-gray-600">Quality assured by AI</div>
+                </div>
+                
+                <div class="absolute -bottom-6 -left-6 bg-dp-orange rounded-2xl shadow-xl p-4 w-48 text-white">
+                    <div class="text-2xl font-bold mb-1">24/7</div>
+                    <div class="text-sm">Support Available</div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Steps Preview Section -->
+<section id="finishing-pillars" class="guest-only py-24 bg-[#f8fafc] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="text-center mb-20">
+            <h2 class="text-dp-orange font-black uppercase tracking-[0.2em] text-sm mb-4 animate__animated animate__fadeInUp">Our Expertise</h2>
+            <h3 class="text-4xl md:text-5xl font-black text-dp-blue leading-tight animate__animated animate__fadeInUp">
+                The 5 Essential Pillars of <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-dp-blue to-dp-orange">Master Finishing</span>
+            </h3>
+            <div class="w-20 h-1.5 bg-dp-orange mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            
+            <div class="group relative p-8 rounded-[2.5rem] bg-white border border-gray-100 hover:border-dp-orange transition-all duration-500 hover:-translate-y-4 shadow-xl hover:shadow-2xl hover:shadow-dp-orange/10 overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-50 rounded-full group-hover:scale-150 transition-transform duration-700 opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all animate-bounce-slow">
+                        <i class="fa-solid fa-faucet-drip text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Plumbing</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Precision water systems & premium fixture installation.</p>
+                </div>
+            </div>
+
+            <div class="group relative p-8 rounded-[2.5rem] bg-white border border-gray-100 hover:border-dp-orange transition-all duration-500 hover:-translate-y-4 shadow-xl hover:shadow-2xl hover:shadow-dp-orange/10 overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-24 h-24 bg-yellow-50 rounded-full group-hover:scale-150 transition-transform duration-700 opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-bolt-lightning text-2xl animate__animated animate__pulse animate__infinite"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Electricity</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Advanced wiring & smart lighting solutions for modern homes.</p>
+                </div>
+            </div>
+
+            <div class="group relative p-8 rounded-[2.5rem] bg-white border border-gray-100 hover:border-dp-orange transition-all duration-500 hover:-translate-y-4 shadow-xl hover:shadow-2xl hover:shadow-dp-orange/10 overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-24 h-24 bg-purple-50 rounded-full group-hover:scale-150 transition-transform duration-700 opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-trowel text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Plastering</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Smooth wall preparation with industrial-grade materials.</p>
+                </div>
+            </div>
+
+            <div class="group relative p-8 rounded-[2.5rem] bg-white border border-gray-100 hover:border-dp-orange transition-all duration-500 hover:-translate-y-4 shadow-xl hover:shadow-2xl hover:shadow-dp-orange/10 overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-24 h-24 bg-orange-50 rounded-full group-hover:scale-150 transition-transform duration-700 opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-dp-orange mb-6 group-hover:bg-dp-orange group-hover:text-white transition-all">
+                        <i class="fa-solid fa-border-all text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Ceramics</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Elegant tiling & porcelain designs with laser precision.</p>
+                </div>
+            </div>
+
+            <div class="group relative p-8 rounded-[2.5rem] bg-white border border-gray-100 hover:border-dp-orange transition-all duration-500 hover:-translate-y-4 shadow-xl hover:shadow-2xl hover:shadow-dp-orange/10 overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-24 h-24 bg-green-50 rounded-full group-hover:scale-150 transition-transform duration-700 opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 mb-6 group-hover:bg-green-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-paint-roller text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dp-blue mb-3">Painting</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Final artistic touches and high-durability coatings.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Products Preview Section -->
+<section id="products-preview" class=" py-20 bg-gradient-to-b from-dp-beige/10 to-dp-beige/30 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div class="text-left">
+                <h2 class="text-4xl font-bold text-dp-blue mb-4">Premium Products</h2>
+                <p class="text-xl text-gray-600">High-quality materials from trusted brands</p>
+            </div>
+
+        </div>
+
+        <div class="swiper productSwiper pb-12">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/f0b92e09fd-8a3fbdedc56325186eea.png" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/a96187ce98-9368e496fa384c7a3159.png" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="https://cdn.salla.sa/bvXbz/ilNVZ3lZoU2wPHnvayN9W4RzxXMPsZfsDD8ccsFd.jpg" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="https://img.youm7.com/images/NewsPics/gallery/pics/1220151119142614%D8%AF%D9%8A%D9%83%D9%88%D8%B1%D8%A7%D8%AA-1.jpg" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/73177ca324-8795d2b745e66a389348.png" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="img/كهرباء.webp" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full flex flex-col">
+                        <div class="overflow-hidden rounded-2xl mb-6">
+                            <img class="w-full h-56 object-cover transform hover:scale-110 transition-transform duration-500" src="img/382ed037-b687-4088-a235-aa3ccfe997d7-1024x1024.webp" alt="premium plumbing fixtures" />
+                        </div>
+                        <h3 class="text-xl font-bold text-dp-blue mb-3">Plumbing Fixtures</h3>
+                        <p class="text-gray-500 mb-6 flex-grow">Premium bathroom and kitchen fixtures from leading manufacturers</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                            <span class="text-dp-orange font-bold text-lg">From $299</span>
+                            <button class="w-10 h-10 rounded-xl bg-dp-blue/5 text-dp-blue hover:bg-dp-orange hover:text-white transition-all">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <div class="swiper-pagination !-bottom-2"></div>
+        </div>
+
+        <div class="text-center mt-12">
+            <button class="bg-dp-blue text-white px-10 py-4 rounded-full font-semibold hover:bg-dp-orange shadow-lg hover:shadow-dp-orange/30 transition-all duration-300">
+                Explore Full Catalog
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Offers Preview Section -->
+<section id="offers-preview" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="flex items-end justify-between mb-12">
+            <div>
+                <h2 class="text-4xl font-bold text-dp-bluee">Special Offers</h2>
+                <p class="text-gray-500 mt-2">Discover our exclusive <br >seasonal deals</p>
+            </div>
+            <div class="flex gap-2">
+                <div class="prev-btn cursor-pointer w-10 h-10 rounded-full border border-dp-bluee flex items-center justify-center text-dp-bluee hover:bg-dp-bluee hover:text-white transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                </div>
+                <div class="next-btn cursor-pointer w-10 h-10 rounded-full border border-dp-bluee flex items-center justify-center text-dp-bluee hover:bg-dp-bluee hover:text-white transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="swiper offersSwiper">
+            <div class="swiper-wrapper">
+                
+<div class="swiper-slide h-auto">
+    <div class="grid lg:grid-cols-2 gap-10 items-center bg-white p-8 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-gray-100 h-full">
+        <div class="space-y-6">
+            <span class="bg-slate-50 text-slate-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Work From Home</span>
+            <h3 class="text-4xl font-bold text-dp-bluee leading-tight">Professional <br><span class="text-dp-orange">Home Office</span></h3>
+            <p class="text-gray-500 text-lg leading-relaxed">Boost your productivity with ergonomic furniture and acoustic wall panels for a quiet workspace.</p>
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black text-dp-bluee">$1,450</span>
+                <span class="text-xl text-gray-300 line-through">$2,100</span>
+            </div>
+            <button class="bg-dp-bluee text-white px-10 py-4 rounded-xl font-bold hover:shadow-2xl hover:-translate-y-1 transition-all">Shop Office</button>
+        </div>
+        <div class="relative group">
+            <img class="w-full h-[400px] object-cover rounded-[2rem] shadow-2xl" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1000&auto=format&fit=crop" alt="Home Office Design" />
+        </div>
+    </div>
+</div>
+<div class="swiper-slide h-auto">
+    <div class="grid lg:grid-cols-2 gap-10 items-center bg-white p-8 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-gray-100 h-full">
+        <div class="space-y-6">
+            <span class="bg-rose-50 text-rose-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Family Space</span>
+            <h3 class="text-4xl font-bold text-dp-bluee leading-tight">Modern Nordic <br><span class="text-dp-orange">Living Room</span></h3>
+            <p class="text-gray-500 text-lg leading-relaxed">Clean lines and cozy textures. Get the full look including sofa set, rug, and center table.</p>
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black text-dp-bluee">$5,600</span>
+                <span class="text-xl text-gray-300 line-through">$7,200</span>
+            </div>
+            <button class="bg-dp-bluee text-white px-10 py-4 rounded-xl font-bold hover:shadow-2xl hover:-translate-y-1 transition-all">Get the Look</button>
+        </div>
+        <div class="relative group">
+            <img class="w-full h-[400px] object-cover rounded-[2rem] shadow-2xl" src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=1000&auto=format&fit=crop" alt="Living Room Design" />
+        </div>
+    </div>
+</div>
+<div class="swiper-slide h-auto">
+    <div class="grid lg:grid-cols-2 gap-10 items-center bg-white p-8 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-gray-100 h-full">
+        <div class="space-y-6">
+            <span class="bg-purple-50 text-purple-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Smart Home</span>
+            <h3 class="text-4xl font-bold text-dp-bluee leading-tight">Ambient <br><span class="text-dp-orange">Lighting Suite</span></h3>
+            <p class="text-gray-500 text-lg leading-relaxed">Transform your mood with voice-controlled LED systems. Architectural lighting for modern homes.</p>
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black text-dp-bluee">$1,200</span>
+                <span class="text-xl text-gray-300 line-through">$1,900</span>
+            </div>
+            <button class="bg-dp-bluee text-white px-10 py-4 rounded-xl font-bold hover:shadow-2xl hover:-translate-y-1 transition-all">Order Kit</button>
+        </div>
+        <div class="relative group">
+            <img class="w-full h-[400px] object-cover rounded-[2rem] shadow-2xl" src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?q=80&w=1000&auto=format&fit=crop" alt="Smart Lighting" />
+        </div>
+    </div>
+</div>
+
+<div class="swiper-slide h-auto">
+    <div class="grid lg:grid-cols-2 gap-10 items-center bg-white p-8 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-gray-100 h-full">
+        <div class="space-y-6">
+            <span class="bg-indigo-50 text-indigo-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Sweet Dreams</span>
+            <h3 class="text-4xl font-bold text-dp-bluee leading-tight">Master Bedroom <br><span class="text-dp-orange">Luxury Suite</span></h3>
+            <p class="text-gray-500 text-lg leading-relaxed">Upgrade to a five-star hotel experience. Includes custom velvet headboards and smart bedside lighting.</p>
+            <div class="flex items-center gap-4">
+                <span class="text-4xl font-black text-dp-bluee">$3,200</span>
+                <span class="text-xl text-gray-300 line-through">$4,500</span>
+            </div>
+            <button class="bg-dp-bluee text-white px-10 py-4 rounded-xl font-bold hover:shadow-2xl hover:-translate-y-1 transition-all">View Collection</button>
+        </div>
+        <div class="relative group">
+            <img class="w-full h-[400px] object-cover rounded-[2rem] shadow-2xl" src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=1000&auto=format&fit=crop" alt="Luxury Bedroom" />
+        </div>
+    </div>
+</div>
+
+<div class="swiper-slide h-auto">
+    <div class="grid lg:grid-cols-2 gap-10 items-center bg-white p-8 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-gray-100 h-full">
+        <div class="space-y-6">
+            <span class="bg-stone-100 text-stone-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Premium Flooring</span>
+            <h3 class="text-4xl font-bold text-dp-bluee leading-tight">Royal Ceramic <br><span class="text-dp-orange">& Porcelain</span></h3>
+            <p class="text-gray-500 text-lg leading-relaxed">Large-format porcelain tiles with marble effects. Scratch-resistant, easy to clean, and perfect for luxurious halls.</p>
+            <div class="flex items-center gap-4">
+                <span class="text-3xl font-black text-dp-bluee">Special Rates</span>
+                <span class="text-sm text-gray-400">per square meter</span>
+            </div>
+            <button class="bg-dp-bluee text-white px-10 py-4 rounded-xl font-bold hover:shadow-2xl hover:-translate-y-1 transition-all">Browse Catalog</button>
+        </div>
+        <div class="relative group">
+            <img class="w-full h-[400px] object-cover rounded-[2rem] shadow-2xl" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?q=80&w=1000&auto=format&fit=crop" alt="Luxury Ceramic Tiles" />
+        </div>
+    </div>
+</div>
+
+
+
+
+
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+    <!-- Scan Results Preview -->
+    <section id="scan-preview" class="py-20 bg-dp-beige/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dp-blue mb-4">Project Scan Results</h2>
+                <p class="text-xl text-gray-600">Track your project progress and quality assessments</p>
+            </div>
+            <div class="bg-white rounded-3xl p-8 shadow-lg">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-4 text-dp-blue font-semibold">Project ID</th>
+                                <th class="text-left py-4 text-dp-blue font-semibold">Date</th>
+                                <th class="text-left py-4 text-dp-blue font-semibold">Phase</th>
+                                <th class="text-left py-4 text-dp-blue font-semibold">Status</th>
+                                <th class="text-left py-4 text-dp-blue font-semibold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 font-medium">#DP2024-001</td>
+                                <td class="py-4 text-gray-600">Dec 10, 2024</td>
+                                <td class="py-4">Plumbing</td>
+                                <td class="py-4">
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Completed</span>
+                                </td>
+                                <td class="py-4">
+                                    <button class="text-dp-orange hover:text-orange-600 font-medium">View Details</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 font-medium">#DP2024-002</td>
+                                <td class="py-4 text-gray-600">Dec 11, 2024</td>
+                                <td class="py-4">Electricity</td>
+                                <td class="py-4">
+                                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">In Progress</span>
+                                </td>
+                                <td class="py-4">
+                                    <button class="text-dp-orange hover:text-orange-600 font-medium">View Details</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="bg-dp-blue text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-800 transition-all">
+                        View All Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section id="about-preview" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-dp-blue mb-6">About DP TECH</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        With over 15 years of experience in home finishing, DP TECH has established itself as a leader in providing comprehensive renovation solutions. Our expert team specializes in all aspects of interior finishing.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <div class="text-3xl font-bold text-dp-orange mb-2">500+</div>
+                            <div class="text-gray-600">Projects Completed</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-dp-orange mb-2">15+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                    </div>
+                    <button class="bg-dp-orange text-white px-8 py-4 rounded-full font-semibold hover:bg-orange-600 transition-all">
+                        Learn More About Us
+                    </button>
+                </div>
+                <div class="relative">
+                    <div class="bg-dp-beige/30 rounded-3xl p-8">
+                        <img class="w-full h-96 object-cover rounded-2xl shadow-xl" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/6294e166ae-127403add418c5a1adc8.png" alt="professional construction team DP TECH workers modern apartment finishing" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+<footer id="footer" class="bg-dp-blue text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img class="h-12 w-auto object-contain ppp" src="img/Untitled-2-01.png" alt="Logo" />
+                <p class="text-blue-200 mb-6 mt-4">Complete home finishing solutions with premium quality and expert craftsmanship.</p>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Room Scanning</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AI Design</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AR Preview</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">3D Visualization</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">About Us</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Blog</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="text-blue-200"><i class="fa-solid fa-envelope mr-2 text-dp-orange"></i>info@dptech.com</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-phone mr-2 text-dp-orange"></i>+1 (555) 123-4567</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-location-dot mr-2 text-dp-orange"></i>123 Tech Street, City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-white border-opacity-10 pt-8 text-center text-xs opacity-60">
+            <p class="text-blue-200">&copy; 2024 DP TECH. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // 1. وظيفة تسجيل الخروج (Logout)
+    function handleLogout() {
+        localStorage.clear(); // يمسح isLoggedIn و userName
+        window.location.href = "index.html"; 
+    }
+
+    // 2. فحص حالة الدخول عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const userName = localStorage.getItem('userName') || 'User';
+        const authBtn = document.getElementById('auth-btn');
+
+        // أ) حماية الصفحة: لو مش مسجل ابعته لصفحة اللوجين فوراً
+        if (!isLoggedIn) {
+            window.location.href = "login.html";
+            return; // توقف عن تنفيذ باقي الكود
+        }
+
+        // ب) تحديث شكل الزرار في الهيدر ليكون Logout
+        if (authBtn) {
+            authBtn.innerHTML = `<i class="fa-solid fa-user-circle mr-2"></i> Logout`;
+            authBtn.classList.replace('bg-dp-orange', 'bg-red-500');
+            authBtn.onclick = handleLogout;
+        }
+
+        // ج) تشغيل السوايبير (Swipers)
+        initSwipers();
+    });
+
+    // 3. تعريف الـ Swipers في دالة واحدة لتنظيم الكود
+    function initSwipers() {
+        new Swiper(".productSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: { delay: 3000 },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+
+        new Swiper(".offersSwiper", {
+            loop: true,
+            spaceBetween: 30,
+            autoplay: { delay: 4000 },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            navigation: { nextEl: ".next-btn", prevEl: ".prev-btn" }
+        });
+    }
+
+    // 4. وظيفة الموبايل منيو
+    function toggleMobileMenu() {
+        const navbar = document.getElementById('navbar');
+        navbar.classList.toggle('show-menu');
+    }
+    function toggleMobileMenu() {
+    const navbar = document.getElementById('navbar');
+    // هنشيل كلاس hidden بتاع Tailwind ونبدله بـ show-menu بتاعنا
+    if (navbar.classList.contains('hidden')) {
+        navbar.classList.remove('hidden');
+        navbar.classList.add('show-menu');
+    } else {
+        navbar.classList.add('hidden');
+        navbar.classList.remove('show-menu');
+    }
+}
+</script>
+
+</body>
+</html>

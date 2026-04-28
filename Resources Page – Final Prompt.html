@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dp-blue': '#1A2F48',
+                        'dp-orange': '#FF8812',
+                        'dp-beige': '#EBEBD3',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        .pp { width: 100px !important; height: 100px !important; }
+        .ppp { width: 100px !important; height: 100px !important; margin-top: -50px; }
+        .mm { margin-right: -150px !important; }
+        .ma { margin-top: 90px; }
+
+        @media (max-width: 768px) {
+            #navbar {
+                display: none; 
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: white;
+                border-bottom: 2px solid #f3f4f6;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+            }
+            
+            #navbar.show-menu { display: flex; }
+            #navbar a { width: 100%; padding: 10px; border-bottom: 1px solid #f9fafb; }
+            .mm { margin-right: 0 !important; }
+            .ma { margin-top: 100px; }
+            h1 { font-size: 1.8rem !important; }
+            .pp { width: 70px !important; height: 70px !important; }
+                        .kk {
+                display: none;
+            }
+            /* إظهار الروابط الخاصة داخل المنيو لو مسجل دخول */
+    #navbar.show-menu .auth-only:not(.hidden) {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+        }
+    </style>
+</head>
+<body class="bg-white font-sans overflow-x-hidden">
+
+<header id="header" class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 h-20 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+        
+        <div id="logo" class="flex items-center">
+            <img class="h-12 w-auto object-contain pp" src="img/Untitled-111-01.png" alt="Logo" />
+        </div>
+        
+        <nav id="navbar" class="hidden md:flex items-center space-x-8">
+            <a href="index.html" class="text-dp-blue font-medium hover:text-dp-orange">Home</a>
+            <a href="steps.html" class="text-dp-blue font-medium hover:text-dp-orange">Steps</a>
+                        <a href="pro.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange">Products</a>
+            <a href="scan.html" class="auth-only hidden text-dp-blue font-medium hover:text-dp-orange border-b-2 border-dp-orange">Result of Scan</a>
+            <a href="about.html" class="text-dp-blue font-medium hover:text-dp-orange">About</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            <button id="auth-btn" class="bg-dp-orange text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-medium text-sm md:text-base whitespace-nowrap transition-all shadow-md">
+                Log In
+            </button>
+            
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-dp-blue text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="main-content" class="max-w-7xl mx-auto px-6 py-8">
+    <section id="page-header" class="mb-8 ma ">
+        <div class="flex items-center justify-between mb-2 text-left">
+            <div>
+                <h1 class="text-4xl font-bold text-dp-blue mb-2">Construction Resources</h1>
+                <p class="text-gray-600">Track materials and progress across all finishing stages</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 mt-4 bg-blue-50 px-4 py-3 rounded-xl border border-blue-100">
+            <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+            <span class="text-sm text-blue-700 font-medium">Data synced from DP TECH Application</span>
+            <span class="hidden md:block text-xs text-blue-600 ml-auto">Last updated: 2 minutes ago</span>
+        </div>
+    </section>
+
+    <section id="overview-stats" class="mb-10 text-left">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border border-green-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-check text-white text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-green-700">3</span>
+                </div>
+                <h3 class="text-sm font-medium text-green-900 mb-1">Completed Stages</h3>
+                <p class="text-xs text-green-700">60% of total stages</p>
+            </div>
+            <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-dp-orange rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-spinner text-white text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-orange-700">1</span>
+                </div>
+                <h3 class="text-sm font-medium text-orange-900 mb-1">In Progress</h3>
+                <p class="text-xs text-orange-700">Currently working</p>
+            </div>
+            <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-gray-400 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-clock text-white text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-gray-700">1</span>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900 mb-1">Pending Stages</h3>
+                <p class="text-xs text-gray-700">Not yet started</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-boxes-stacked text-white text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-blue-700">142</span>
+                </div>
+                <h3 class="text-sm font-medium text-blue-900 mb-1">Total Resources</h3>
+                <p class="text-xs text-blue-700">Across all stages</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="finishing-stages" class="mb-10 text-left">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-dp-blue">Finishing Stages Overview</h2>
+            <div class="flex items-center space-x-2">
+                <button class="px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-all"><i class="fa-solid fa-filter mr-1"></i>Filter</button>
+                <button class="px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-all"><i class="fa-solid fa-arrow-down-wide-short mr-1"></i>Sort</button>
+            </div>
+        </div>
+        
+        <div class="space-y-4">
+            <div id="stage-plumbing" class="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-faucet-drip text-green-600 text-2xl"></i></div>
+                        <div><h3 class="text-lg font-bold text-dp-blue mb-1">Plumbing</h3><p class="text-sm text-gray-600">Water systems and fixtures</p></div>
+                    </div>
+                    <div class="flex items-center justify-between md:justify-end md:space-x-4">
+                        <div class="text-right mr-4"><div class="text-2xl font-bold text-green-600">100%</div><div class="text-xs text-gray-500">32/32 items</div></div>
+                        <div class="px-4 py-2 bg-green-100 rounded-xl flex items-center space-x-2"><i class="fa-solid fa-circle-check text-green-600"></i><span class="text-sm font-semibold text-green-700">Completed</span></div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div class="bg-gradient-to-r from-green-500 to-green-600 h-full rounded-full" style="width: 100%"></div></div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-6 text-sm">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-calendar-check text-gray-400"></i><span class="text-gray-600">Completed: Dec 15, 2024</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-clock text-gray-400"></i><span class="text-gray-600">Duration: 12 days</span></div>
+                    </div>
+                    <button class="text-dp-orange font-medium text-sm hover:text-orange-600 transition-colors">View Details <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+
+            <div id="stage-electricity" class="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-bolt text-green-600 text-2xl"></i></div>
+                        <div><h3 class="text-lg font-bold text-dp-blue mb-1">Electricity</h3><p class="text-sm text-gray-600">Wiring and electrical systems</p></div>
+                    </div>
+                    <div class="flex items-center justify-between md:justify-end md:space-x-4">
+                        <div class="text-right mr-4"><div class="text-2xl font-bold text-green-600">100%</div><div class="text-xs text-gray-500">28/28 items</div></div>
+                        <div class="px-4 py-2 bg-green-100 rounded-xl flex items-center space-x-2"><i class="fa-solid fa-circle-check text-green-600"></i><span class="text-sm font-semibold text-green-700">Completed</span></div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div class="bg-gradient-to-r from-green-500 to-green-600 h-full rounded-full" style="width: 100%"></div></div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-6 text-sm">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-calendar-check text-gray-400"></i><span class="text-gray-600">Completed: Dec 20, 2024</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-clock text-gray-400"></i><span class="text-gray-600">Duration: 10 days</span></div>
+                    </div>
+                    <button class="text-dp-orange font-medium text-sm hover:text-orange-600 transition-colors">View Details <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+
+            <div id="stage-plastering" class="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-trowel text-green-600 text-2xl"></i></div>
+                        <div><h3 class="text-lg font-bold text-dp-blue mb-1">Plastering</h3><p class="text-sm text-gray-600">Wall and ceiling finishing</p></div>
+                    </div>
+                    <div class="flex items-center justify-between md:justify-end md:space-x-4">
+                        <div class="text-right mr-4"><div class="text-2xl font-bold text-green-600">100%</div><div class="text-xs text-gray-500">24/24 items</div></div>
+                        <div class="px-4 py-2 bg-green-100 rounded-xl flex items-center space-x-2"><i class="fa-solid fa-circle-check text-green-600"></i><span class="text-sm font-semibold text-green-700">Completed</span></div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div class="bg-gradient-to-r from-green-500 to-green-600 h-full rounded-full" style="width: 100%"></div></div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-6 text-sm">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-calendar-check text-gray-400"></i><span class="text-gray-600">Completed: Dec 28, 2024</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-clock text-gray-400"></i><span class="text-gray-600">Duration: 14 days</span></div>
+                    </div>
+                    <button class="text-dp-orange font-medium text-sm hover:text-orange-600 transition-colors">View Details <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+
+            <div id="stage-ceramic" class="bg-white border border-orange-200 rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer ring-2 ring-dp-orange">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-table-cells-large text-dp-orange text-2xl"></i></div>
+                        <div><h3 class="text-lg font-bold text-dp-blue mb-1">Ceramic</h3><p class="text-sm text-gray-600">Tiles and ceramic installation</p></div>
+                    </div>
+                    <div class="flex items-center justify-between md:justify-end md:space-x-4">
+                        <div class="text-right mr-4"><div class="text-2xl font-bold text-dp-orange">68%</div><div class="text-xs text-gray-500">34/50 items</div></div>
+                        <div class="px-4 py-2 bg-orange-100 rounded-xl flex items-center space-x-2"><i class="fa-solid fa-spinner text-dp-orange"></i><span class="text-sm font-semibold text-dp-orange">In Progress</span></div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div class="bg-gradient-to-r from-orange-500 to-orange-600 h-full rounded-full transition-all duration-500" style="width: 68%"></div></div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+                    <div class="flex flex-wrap items-center gap-6 text-sm">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-calendar text-gray-400"></i><span class="text-gray-600">Started: Jan 2, 2025</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-hourglass-half text-gray-400"></i><span class="text-gray-600">Est. 5 days remaining</span></div>
+                    </div>
+                    <button class="text-dp-orange font-medium text-sm hover:text-orange-600 transition-colors">View Details <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+
+            <div id="stage-painting" class="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition-all cursor-pointer opacity-75">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-paint-roller text-gray-400 text-2xl"></i></div>
+                        <div><h3 class="text-lg font-bold text-dp-blue mb-1">Painting</h3><p class="text-sm text-gray-600">Final paint and finishing</p></div>
+                    </div>
+                    <div class="flex items-center justify-between md:justify-end md:space-x-4">
+                        <div class="text-right mr-4"><div class="text-2xl font-bold text-gray-400">0%</div><div class="text-xs text-gray-500">0/24 items</div></div>
+                        <div class="px-4 py-2 bg-gray-100 rounded-xl flex items-center space-x-2"><i class="fa-solid fa-clock text-gray-400"></i><span class="text-sm font-semibold text-gray-600">Not Started</span></div>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden"><div class="bg-gray-300 h-full" style="width: 0%"></div></div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+                    <div class="flex flex-wrap items-center gap-6 text-sm">
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-calendar text-gray-400"></i><span class="text-gray-600">Scheduled: Jan 10, 2025</span></div>
+                        <div class="flex items-center space-x-2"><i class="fa-solid fa-clock text-gray-400"></i><span class="text-gray-600">Est. 8 days</span></div>
+                    </div>
+                    <button class="text-gray-400 font-medium text-sm cursor-not-allowed">View Details <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources-filters" class="mb-8 text-left">
+        <div class="bg-white border border-gray-200 rounded-2xl p-6">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button class="px-5 py-2.5 bg-dp-orange text-white rounded-xl text-sm font-medium transition-all" id="btn-all">All <span class="ml-2 bg-white bg-opacity-20 px-2 py-0.5 rounded-full text-xs">142</span></button>
+                    <button class="px-5 py-2.5 bg-white border border-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50 transition-all">Completed <span class="ml-2 bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs">84</span></button>
+                    <button class="px-5 py-2.5 bg-white border border-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50 transition-all">Pending <span class="ml-2 bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full text-xs">58</span></button>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" placeholder="Search resources..." class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-dp-orange">
+                        <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <select class="w-full sm:w-auto px-4 py-2.5 border border-gray-200 rounded-xl text-sm font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-dp-orange"><option>All Categories</option><option>Plumbing</option><option>Electricity</option></select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources-table" class="mb-10 overflow-hidden bg-white border border-gray-200 rounded-2xl shadow-sm text-left">
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[900px]">
+                <thead class="bg-dp-beige font-black uppercase text-[10px] md:text-xs text-dp-blue vv">
+                    <tr>
+                        <th class="px-6 py-4">Resource Name</th>
+                        <th class="px-6 py-4">Category</th>
+                        <th class="px-6 py-4">Quantity</th>
+                        <th class="px-6 py-4">Unit</th>
+                        <th class="px-6 py-4">Status</th>
+                        <th class="px-6 py-4 hidden lg:table-cell">Source</th>
+                        <th class="px-6 py-4 ">Actions</th>
+                    </tr>
+                </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-faucet text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Kitchen Faucet</div>
+                                        <div class="text-xs text-gray-500">Premium stainless steel</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Plumbing</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">4</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Units</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600 hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-shower text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Shower Head</div>
+                                        <div class="text-xs text-gray-500">Rain shower type</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Plumbing</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">3</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Units</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-pipe text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">PVC Pipes</div>
+                                        <div class="text-xs text-gray-500">2-inch diameter</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Plumbing</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">150</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Meters</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell ">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-lightbulb text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">LED Bulbs</div>
+                                        <div class="text-xs text-gray-500">12W warm white</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Electricity</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">45</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Units</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-plug text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Wall Sockets</div>
+                                        <div class="text-xs text-gray-500">Double outlet</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Electricity</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">32</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Units</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-cable-car text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Electrical Wires</div>
+                                        <div class="text-xs text-gray-500">2.5mm copper</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Electricity</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">500</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Meters</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell ">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-trowel-bricks text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Plaster Mix</div>
+                                        <div class="text-xs text-gray-500">Fine finish grade</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Plastering</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">80</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Bags</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-layer-group text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Cement</div>
+                                        <div class="text-xs text-gray-500">Portland type</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">Plastering</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">120</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Bags</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-check mr-1"></i>
+                                    Completed
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-orange-50 transition-colors cursor-pointer border-l-4 border-dp-orange">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-border-all text-dp-orange"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Floor Tiles</div>
+                                        <div class="text-xs text-gray-500">60x60 cm porcelain</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">Ceramic</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">280</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">SqM</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-spinner mr-1"></i>
+                                    In Progress
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-orange-50 transition-colors cursor-pointer border-l-4 border-dp-orange">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-table-cells text-dp-orange"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Wall Tiles</div>
+                                        <div class="text-xs text-gray-500">30x60 cm ceramic</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">Ceramic</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">150</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">SqM</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-spinner mr-1"></i>
+                                    In Progress
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer opacity-60">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-paint-roller text-gray-400"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Interior Paint</div>
+                                        <div class="text-xs text-gray-500">Matte white finish</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-medium">Painting</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">60</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Liters</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-clock mr-1"></i>
+                                    Pending
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50 transition-colors cursor-pointer opacity-60">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                                        <i class="fa-solid fa-brush text-gray-400"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-dp-blue">Paint Brushes</div>
+                                        <div class="text-xs text-gray-500">Professional grade</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-medium">Painting</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">24</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Units</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-semibold flex items-center w-fit">
+                                    <i class="fa-solid fa-clock mr-1"></i>
+                                    Pending
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600  hidden lg:table-cell">App Scan</td>
+                            <td class="px-6 py-4">
+                                <button class="text-gray-400 hover:text-dp-orange transition-colors">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+            </table>
+        </div>
+        <div class="px-6 py-4 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between bg-gray-50 gap-4">
+            <div class="text-sm text-gray-600">Showing <span class="font-semibold text-dp-blue">1-12</span> of <span class="font-semibold text-dp-blue">142</span></div>
+            <div class="flex items-center space-x-1"><button class="px-3 py-1 border rounded hover:bg-white transition-all">Prev</button><button class="px-3 py-1 bg-dp-orange text-white rounded font-bold">1</button><button class="px-3 py-1 border rounded hover:bg-white transition-all">Next</button></div>
+        </div>
+    </section>
+
+    <section id="detailed-breakdown" class="mb-10 text-left">
+        <h2 class="text-2xl font-bold text-dp-blue mb-6">Detailed Resource Breakdown</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div id="completed-resources-card" class="bg-white border border-gray-200 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-bold text-dp-blue">Completed Resources</h3>
+                    <span class="px-4 py-2 bg-green-100 text-green-700 rounded-xl text-sm font-semibold">84 Items</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between py-3 border-b border-gray-100"><div class="flex items-center space-x-3"><div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600"><i class="fa-solid fa-faucet-drip text-sm"></i></div><span class="text-sm font-medium">Plumbing Items</span></div><span class="text-sm font-bold text-green-600">32/32</span></div>
+                    <div class="flex items-center justify-between py-3 border-b border-gray-100"><div class="flex items-center space-x-3"><div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-600"><i class="fa-solid fa-bolt text-sm"></i></div><span class="text-sm font-medium">Electrical Items</span></div><span class="text-sm font-bold text-green-600">28/28</span></div>
+                    <div class="flex items-center justify-between py-3"><div class="flex items-center space-x-3"><div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600"><i class="fa-solid fa-trowel text-sm"></i></div><span class="text-sm font-medium text-gray-900">Plastering Materials</span></div><span class="text-sm font-bold text-green-600">24/24</span></div>
+                </div>
+            </div>
+
+            <div id="pending-resources-card" class="bg-white border border-gray-200 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-bold text-dp-blue">Pending Resources</h3>
+                    <span class="px-4 py-2 bg-orange-100 text-orange-700 rounded-xl text-sm font-semibold">58 Items</span>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between py-3 border-b border-gray-100"><div class="flex items-center space-x-3"><div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center text-dp-orange"><i class="fa-solid fa-border-all text-sm"></i></div><span class="text-sm font-medium">Ceramic Materials</span></div><span class="text-sm font-bold text-orange-600">34/50</span></div>
+                    <div class="flex items-center justify-between py-3 border-b border-gray-100"><div class="flex items-center space-x-3"><div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400"><i class="fa-solid fa-paint-roller text-sm"></i></div><span class="text-sm font-medium">Painting Materials</span></div><span class="text-sm font-bold text-gray-500">0/24</span></div>
+                    <div class="mt-6 p-4 bg-orange-50 rounded-xl border border-orange-100 flex items-start space-x-3"><i class="fa-solid fa-triangle-exclamation text-orange-600 mt-1"></i><div><h4 class="text-sm font-semibold text-orange-900 mb-1">Action Required</h4><p class="text-xs text-orange-700">16 ceramic items need to be ordered.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="resource-timeline" class="mb-10">
+        <h2 class="text-2xl font-bold text-dp-blue mb-6">Resource Delivery Timeline</h2>
+        <div class="bg-white border border-gray-200 rounded-2xl p-8">
+            <div class="relative">
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+                
+                <div class="relative flex items-start space-x-6 mb-8">
+                    <div class="flex-shrink-0 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                        <i class="fa-solid fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="flex-grow pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-dp-blue">Plumbing Materials Delivered</h3>
+                            <span class="text-sm text-gray-500">Dec 10, 2024</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">All plumbing fixtures and pipes received and verified</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">32 Items</span>
+                            <span class="text-xs text-gray-500">Verified by: John Smith</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex items-start space-x-6 mb-8">
+                    <div class="flex-shrink-0 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                        <i class="fa-solid fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="flex-grow pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-dp-blue">Electrical Components Delivered</h3>
+                            <span class="text-sm text-gray-500">Dec 15, 2024</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Wires, sockets, and lighting fixtures received</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">28 Items</span>
+                            <span class="text-xs text-gray-500">Verified by: Sarah Johnson</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex items-start space-x-6 mb-8">
+                    <div class="flex-shrink-0 w-16 h-16 bg-green-100 rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                        <i class="fa-solid fa-check text-green-600 text-xl"></i>
+                    </div>
+                    <div class="flex-grow pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-dp-blue">Plastering Materials Delivered</h3>
+                            <span class="text-sm text-gray-500">Dec 22, 2024</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Cement, plaster mix, and finishing materials</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">24 Items</span>
+                            <span class="text-xs text-gray-500">Verified by: Mike Chen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex items-start space-x-6 mb-8">
+                    <div class="flex-shrink-0 w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center border-4 border-white shadow-md z-10 animate-pulse">
+                        <i class="fa-solid fa-truck text-dp-orange text-xl"></i>
+                    </div>
+                    <div class="flex-grow pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-dp-blue">Ceramic Tiles In Transit</h3>
+                            <span class="text-sm text-orange-600 font-medium">In Progress</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Floor and wall tiles en route from supplier</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">34/50 Items</span>
+                            <span class="text-xs text-gray-500">Expected: Jan 5, 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex items-start space-x-6">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                        <i class="fa-solid fa-clock text-gray-400 text-xl"></i>
+                    </div>
+                    <div class="flex-grow pt-3">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-gray-400">Painting Materials Scheduled</h3>
+                            <span class="text-sm text-gray-500">Scheduled</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">Paint and finishing materials to be ordered</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">0/24 Items</span>
+                            <span class="text-xs text-gray-500">Expected: Jan 12, 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<footer id="footer" class="bg-dp-blue text-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                <img class="h-12 w-auto object-contain ppp" src="img/Untitled-2-01.png" alt="Logo" />
+                <p class="text-blue-200 mb-6 mt-4">Complete home finishing solutions with premium quality and expert craftsmanship.</p>
+                <div class="flex space-x-4 justify-center md:justify-start">
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center hover:bg-dp-orange transition-all duration-300">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Room Scanning</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AI Design</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">AR Preview</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">3D Visualization</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Company</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">About Us</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Careers</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Blog</a></li>
+                    <li><a href="#" class="text-blue-200 hover:text-dp-orange transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h4 class="text-lg font-bold mb-6">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="text-blue-200"><i class="fa-solid fa-envelope mr-2 text-dp-orange"></i>info@dptech.com</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-phone mr-2 text-dp-orange"></i>+1 (555) 123-4567</li>
+                    <li class="text-blue-200"><i class="fa-solid fa-location-dot mr-2 text-dp-orange"></i>123 Tech Street, City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-white border-opacity-10 pt-8 text-center text-xs opacity-60">
+            <p class="text-blue-200">&copy; 2024 DP TECH. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleMobileMenu() {
+        const nav = document.getElementById('navbar');
+        nav.classList.toggle('show-menu');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const authBtn = document.querySelector('.kk'); // زرار اللوجين/التحميل في الهيدر
+
+        // روابط الصفحات الخاصة
+        const privateLinks = ['link-products', 'link-resources', 'link-scan'];
+
+        if (isLoggedIn === 'true') {
+            // 1. إظهار الروابط المخفية
+            privateLinks.forEach(id => {
+                const link = document.getElementById(id);
+                if (link) link.classList.remove('hidden');
+            });
+
+            // 2. تغيير زرار اللوجين لزرار خروج
+            if (authBtn) {
+                authBtn.innerHTML = `<i class="fa-solid fa-sign-out-alt mr-2"></i> Logout`;
+                authBtn.onclick = function() {
+                    localStorage.clear(); // مسح البيانات
+                    window.location.href = "index.html"; // الرجوع للهوم
+                };
+            }
+        } else {
+            // لو مش مسجل دخول وحاول يفتح صفحة خاصة يرجعه للهوم أو اللوجين
+            const currentPage = window.location.pathname;
+            const protectedPages = ['pro.html', 'scan.html', 'Resources']; // أسماء ملفاتك المحمية
+            
+            protectedPages.forEach(page => {
+                if (currentPage.includes(page)) {
+                    window.location.href = "login.html"; 
+                }
+            });
+
+            // تأكيد إن زرار اللوجين مكتوب عليه Login
+            if (authBtn) {
+                authBtn.innerHTML = "Log In";
+                authBtn.onclick = () => window.location.href = "login.html";
+            }
+        }
+    });
+    function toggleMobileMenu() {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('show-menu');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const authBtn = document.getElementById('auth-btn');
+    const authElements = document.querySelectorAll('.auth-only');
+
+    if (isLoggedIn) {
+        // --- حالة مسجل دخول ---
+        authElements.forEach(el => el.classList.remove('hidden'));
+        
+        if (authBtn) {
+            const userName = localStorage.getItem('userName') || 'User';
+            authBtn.innerHTML = `<i class="fa-solid fa-user-circle"></i> Logout`;
+            authBtn.classList.replace('bg-dp-orange', 'bg-red-500');
+            authBtn.onclick = function() {
+                localStorage.clear();
+                window.location.href = "index.html";
+            };
+        }
+    } else {
+        // --- حالة زائر غير مسجل ---
+        authElements.forEach(el => el.classList.add('hidden'));
+
+        if (authBtn) {
+            authBtn.innerHTML = "Log In";
+            authBtn.onclick = () => window.location.href = "login.html";
+        }
+
+        // حماية الصفحات
+        const protectedPages = ['pro.html', 'scan.html', 'Resources', 'result.html'];
+        if (protectedPages.some(page => window.location.pathname.includes(page))) {
+            window.location.href = "login.html";
+        }
+    }
+});
+</script>
+</body>
+</html>
